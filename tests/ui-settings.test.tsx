@@ -148,6 +148,7 @@ describe('面板 · 设置', () => {
       type: 'settings.update',
       payload: { dailyReviewLimit: 3 },
     }));
+    await waitFor(() => expect(screen.getByRole('radio', { name: '自定义' })).toBeEnabled());
 
     fireEvent.click(screen.getByRole('radio', { name: '自定义' }));
     const input = await screen.findByLabelText('自定义每日复习配额');
