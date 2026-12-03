@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ListsView } from '../entrypoints/dashboard/views/ListsView';
 import { computeListProgress, pickNextPracticeProblem } from '../src/domain/practice-plan';
@@ -102,22 +102,24 @@ describe('面板 · 预设题单页', () => {
 
   it('展示 4 个内置题单（含剑指 Offer 75），可切换题单并按章节浏览', () => {
     renderLists();
-    expect(screen.getByRole('tab', { name: /力扣 Hot 100/ })).toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: /面试经典 150/ })).toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: /CodeTop 高频 100/ })).toBeInTheDocument();
-    const offerTab = screen.getByRole('tab', { name: /剑指 Offer 75/ });
+    const tablist = within(screen.getByRole('tablist', { name: '预设题单列表' }));
+    expect(tablist.getByRole('tab', { name: /力扣 Hot 100/ })).toBeInTheDocument();
+    expect(tablist.getByRole('tab', { name: /面试经典 150/ })).toBeInTheDocument();
+    expect(tablist.getByRole('tab', { name: /CodeTop 高频 100/ })).toBeInTheDocument();
+    const offerTab = tablist.getByRole('tab', { name: /剑指 Offer 75/ });
     expect(offerTab).toBeInTheDocument();
 
     // Hot 100 中前两题已刷，主 CTA 指向第 3 题「最长连续序列」
-    expect(screen.getByRole('link', { name: /继续刷 · 128\. 最长连续序列/ })).toHaveAttribute(
+    const hero = within(document.querySelector<HTMLElement>('.lhero')!);
+    expect(hero.getByRole('link', { name: /继续刷 · 128\. 最长连续序列/ })).toHaveAttribute(
       'href',
       'https://leetcode.cn/problems/longest-consecutive-sequence/?xiaoshuaji_list=hot-100',
     );
 
     // 切到剑指 Offer 75，查看章节与题目
     fireEvent.click(offerTab);
-    expect(screen.getByRole('heading', { level: 2, name: '剑指 Offer 75' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /开始刷 · LCR 122\. 路径加密/ })).toHaveAttribute(
+    expect(hero.getByRole('heading', { level: 2, name: '剑指 Offer 75' })).toBeInTheDocument();
+    expect(hero.getByRole('link', { name: /开始刷 · LCR 122\. 路径加密/ })).toHaveAttribute(
       'href',
       'https://leetcode.cn/problems/ti-huan-kong-ge-lcof/?xiaoshuaji_list=lcof-75',
     );
@@ -125,29 +127,33 @@ describe('面板 · 预设题单页', () => {
 
   it('支持按章节折叠展开、按状态筛选和关键词搜索', () => {
     renderLists();
-    const hashSectionBtn = screen.getByRole('button', { name: /哈希/ });
+    const firstSection = within(document.querySelector<HTMLElement>('.lsec')!);
+    const hashSectionBtn = firstSection.getByRole('button', { name: /哈希/ });
     expect(hashSectionBtn).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByText('两数之和')).toBeInTheDocument();
+    expect(firstSection.getByText('两数之和')).toBeInTheDocument();
 
     fireEvent.click(hashSectionBtn);
     expect(hashSectionBtn).toHaveAttribute('aria-expanded', 'false');
-    expect(screen.queryByText('两数之和')).not.toBeInTheDocument();
+    expect(firstSection.queryByText('两数之和')).not.toBeInTheDocument();
 
+    const filterBar = within(document.querySelector<HTMLElement>('.lfilters')!);
     // 搜索关键词会自动展开匹配章节
-    fireEvent.change(screen.getByRole('searchbox', { name: '搜索题单题目' }), { target: { value: '两数之和' } });
+    fireEvent.change(filterBar.getByRole('searchbox', { name: '搜索题单题目' }), { target: { value: '两数之和' } });
     expect(screen.getByText('两数之和')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: '清除筛选' }));
+    fireEvent.click(filterBar.getByRole('button', { name: '清除筛选' }));
 
     // 切到「待复习」只展示到期的字母异位词分组
-    fireEvent.click(screen.getByRole('radio', { name: /待复习/ }));
+    fireEvent.click(filterBar.getByRole('radio', { name: /待复习/ }));
     expect(screen.getByText('字母异位词分组')).toBeInTheDocument();
     expect(screen.queryByText('两数之和')).not.toBeInTheDocument();
   });
 
   it('支持设为/取消当前主刷题单，并调用 settings.update', async () => {
     const { refresh } = renderLists();
-    fireEvent.click(screen.getByRole('tab', { name: /剑指 Offer 75/ }));
-    fireEvent.click(screen.getByRole('button', { name: '设为当前主刷' }));
+    const tablist = within(screen.getByRole('tablist', { name: '预设题单列表' }));
+    fireEvent.click(tablist.getByRole('tab', { name: /剑指 Offer 75/ }));
+    const hero = within(document.querySelector<HTMLElement>('.lhero')!);
+    fireEvent.click(hero.getByRole('button', { name: '设为当前主刷' }));
     await waitFor(() => expect(sendMessage).toHaveBeenCalledWith({
       type: 'settings.update',
       payload: { activePracticeListId: 'lcof-75' },
@@ -156,7 +162,8 @@ describe('面板 · 预设题单页', () => {
 
     cleanup();
     const { refresh: refresh2 } = renderLists({ ...settings, activePracticeListId: 'lcof-75' });
-    fireEvent.click(screen.getByRole('button', { name: '取消主刷题单' }));
+    const hero2 = within(document.querySelector<HTMLElement>('.lhero')!);
+    fireEvent.click(hero2.getByRole('button', { name: '取消主刷题单' }));
     await waitFor(() => expect(sendMessage).toHaveBeenCalledWith({
       type: 'settings.update',
       payload: { activePracticeListId: null },
