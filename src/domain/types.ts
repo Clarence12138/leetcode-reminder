@@ -1,4 +1,4 @@
-import type { BuiltinProblemListId } from './problem-lists';
+import type { BuiltinProblemItem, BuiltinProblemListId } from './problem-lists';
 
 export type Difficulty = 'EASY' | 'MEDIUM' | 'HARD';
 export type MasteryRating = 'AGAIN' | 'HARD' | 'GOOD' | 'EASY';
@@ -108,6 +108,8 @@ export interface Settings {
   readonly defaultRequestRetention: number;
   readonly reviewGroups: readonly ReviewGroup[];
   readonly autoGroupRules: readonly AutoGroupRule[];
+  /** 当前主刷的内置题单；为 null 时表示未选定。 */
+  readonly activePracticeListId: BuiltinProblemListId | null;
 }
 
 export interface DailySummary {
@@ -145,6 +147,21 @@ export interface HistoryImportResult {
 
 export type ReviewPreview = Readonly<Record<MasteryRating, number>>;
 
+/** 题单里的下一道未刷题。 */
+export interface NextPractice {
+  readonly listId: BuiltinProblemListId;
+  readonly listName: string;
+  readonly listShortName: string;
+  readonly sectionName: string;
+  readonly problem: BuiltinProblemItem;
+  /** 已带上题单来源参数的题目链接。 */
+  readonly url: string;
+  /** 含这道题在内，该题单还剩几道未刷。 */
+  readonly remainingCount: number;
+  readonly practicedCount: number;
+  readonly totalCount: number;
+}
+
 /** 下一道该复习的题（按配额与排序策略，排除指定题目）。 */
 export interface NextReview {
   readonly problem: ProblemRecord | null;
@@ -152,6 +169,10 @@ export interface NextReview {
   readonly url: string | null;
   /** 排除指定题目后，今日配额内还剩几题。 */
   readonly remainingToday: number;
+  /** 题单刷题的下一道未刷题（来自当前题单上下文或主刷题单）。 */
+  readonly practice?: NextPractice | null;
+  /** 本次提交来自哪个预设题单（由 URL 参数捕获）；非题单进入时为 null/undefined。 */
+  readonly sourceListId?: BuiltinProblemListId | null;
 }
 
 export interface ReviewHistoryEntry {

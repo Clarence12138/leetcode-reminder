@@ -7,6 +7,7 @@ import { ToastProvider } from '../src/ui/components';
 import { installChromeMock, makeIssue, makePendingReview, problems, settings, summary, withIssues } from './ui-fixtures';
 
 // 其他页面由别的模块负责，这里只关心路由把正确的页面（和 tab）挂出来
+vi.mock('../entrypoints/dashboard/views/ListsView', () => ({ ListsView: () => <div>题单页面</div> }));
 vi.mock('../entrypoints/dashboard/views/ProblemsView', () => ({ ProblemsView: () => <div>题库页面</div> }));
 vi.mock('../entrypoints/dashboard/views/SettingsView', () => ({ SettingsView: () => <div>设置页面</div> }));
 vi.mock('../entrypoints/dashboard/views/RecordsView', () => ({
@@ -80,11 +81,17 @@ describe('面板 · 概览', () => {
     expect(within(table).getByRole('link', { name: '开始复习两数之和' })).toHaveAttribute('href', expected);
   });
 
-  it('没有到期题时开始复习换成去题库', () => {
+  it('没有到期题时开始复习换成去题库；设定主刷题单后可直接继续刷', () => {
     const { onNavigate } = renderOverview({ ...warmSummary, dueProblems: [] });
     expect(screen.queryByRole('link', { name: /开始复习/ })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: '去题库看看' }));
     expect(onNavigate).toHaveBeenCalledWith('problems');
+    cleanup();
+
+    renderOverview({ ...warmSummary, dueProblems: [] }, { ...settings, activePracticeListId: 'lcof-75' });
+    const goPractice = screen.getByRole('link', { name: /继续刷 剑指 Offer · LCR 122\. 路径加密/ });
+    expect(goPractice).toHaveAttribute('href', 'https://leetcode.cn/problems/ti-huan-kong-ge-lcof/?xiaoshuaji_list=lcof-75');
+    expect(screen.getByRole('heading', { name: '主刷题单' })).toBeInTheDocument();
   });
 
   it('支持切换排序策略和展开配额积压', async () => {
@@ -164,7 +171,7 @@ describe('面板 · 外壳与路由', () => {
     render(<DashboardApp />);
     const navigation = await screen.findByRole('navigation', { name: '主导航' });
     // 导航先于数据渲染，等角标出现后再断言（CI 机器较慢时会先拿到没有角标的导航）
-    await waitFor(() => expect(within(navigation).getAllByRole('button').map((button) => button.textContent)).toEqual(['概览3', '题库', '记录1', '设置']));
+    await waitFor(() => expect(within(navigation).getAllByRole('button').map((button) => button.textContent)).toEqual(['概览3', '题单', '题库', '记录1', '设置']));
     expect(within(navigation).getByRole('button', { name: /记录/ }).querySelector('b')).toHaveTextContent('1');
   });
 
@@ -172,6 +179,7 @@ describe('面板 · 外壳与路由', () => {
     ['', '今天还有'],
     ['#home', '今天还有'],
     ['#queue', '今日队列'],
+    ['#lists', '题单页面'],
     ['#problems', '题库页面'],
     ['#history', '记录页面：history'],
     ['#issues', '记录页面：issues'],

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import type { NextPractice, NextReview } from '../domain/types';
 import { Icon } from '../ui/Icon';
 import { formatNextReviewIn, ratingLabel } from '../ui/format';
 import {
@@ -159,22 +160,67 @@ function NextSection({ next }: { readonly next: NextState }) {
   if (next.status === 'error') {
     return <section className="xsj-next"><p className="xsj-muted">暂时没能获取下一题。</p></section>;
   }
-  const { problem, url, remainingToday } = next.next;
-  if (!problem || !url) {
+  return <ReadyNextSection data={next.next} />;
+}
+
+function ReadyNextSection({ data }: { readonly data: NextReview }) {
+  const { problem, url, remainingToday, practice, sourceListId } = data;
+  if (sourceListId && practice) {
     return (
-      <section className="xsj-next xsj-next--done">
-        <Icon name="check" size={16} /><p>今日复习已完成</p>
+      <div className="xsj-next-stack">
+        <NextPracticeBox actionLabel="去下一题" practice={practice} />
+        {problem && url && (
+          <div className="xsj-next-sub">
+            <span>今日还有 {remainingToday} 道到期复习</span>
+            <a className="xsj-link" href={url}>去复习<Icon name="arrow-right" size={13} /></a>
+          </div>
+        )}
+      </div>
+    );
+  }
+  if (problem && url) {
+    return (
+      <section aria-label="下一题" className="xsj-next">
+        <div>
+          <small>下一题 · 今日还剩 {remainingToday} 题</small>
+          <b><ProblemName problem={problem} /></b>
+        </div>
+        <a className="xsj-btn xsj-btn--primary" href={url}>
+          去下一题<Icon name="arrow-right" size={14} />
+        </a>
       </section>
     );
   }
-  return (
-    <section aria-label="下一题" className="xsj-next">
-      <div>
-        <small>下一题 · 今日还剩 {remainingToday} 题</small>
-        <b><ProblemName problem={problem} /></b>
+  if (practice) {
+    return (
+      <div className="xsj-next-stack">
+        <div className="xsj-next-done-line">
+          <Icon name="check" size={14} /><span>今日复习已完成</span>
+        </div>
+        <NextPracticeBox actionLabel="去刷题" practice={practice} />
       </div>
-      <a className="xsj-btn xsj-btn--primary" href={url}>
-        去下一题<Icon name="arrow-right" size={14} />
+    );
+  }
+  const doneText = sourceListId ? '该题单已全部刷完' : '今日复习已完成';
+  return (
+    <section className="xsj-next xsj-next--done">
+      <Icon name="check" size={16} /><p>{doneText}</p>
+    </section>
+  );
+}
+
+function NextPracticeBox({ actionLabel, practice }: {
+  readonly actionLabel: string;
+  readonly practice: NextPractice;
+}) {
+  return (
+    <section aria-label="题单下一题" className="xsj-next">
+      <div>
+        <small>继续刷 {practice.listShortName} · 还剩 {practice.remainingCount} 题未刷</small>
+        <b><ProblemName problem={practice.problem} /></b>
+      </div>
+      <a className="xsj-btn xsj-btn--primary" href={practice.url}>
+        {actionLabel}<Icon name="arrow-right" size={14} />
       </a>
     </section>
   );

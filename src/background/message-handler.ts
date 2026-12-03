@@ -115,7 +115,7 @@ async function dispatchReviewRequest(
     case 'review.preview':
       return services.store.preview(request.payload.problemId, request.payload.submissionId);
     case 'review.next':
-      return services.store.nextReview(await services.settings.get(), request.payload?.excludeProblemId);
+      return services.store.nextReview(await services.settings.get(), request.payload);
     case 'review.context':
       return services.store.reviewContext(request.payload.problemId);
     case 'dashboard.query':

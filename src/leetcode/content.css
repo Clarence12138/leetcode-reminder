@@ -244,6 +244,12 @@
 .xsj-next b { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; font-weight: 600; }
 .xsj-next p { margin: 0; }
 .xsj-next--done { display: flex; justify-content: center; gap: 8px; color: var(--success); font-weight: 600; }
+.xsj-next-stack { display: grid; gap: 8px; margin: 12px 16px 16px; }
+.xsj-next-stack .xsj-next { margin: 0; }
+.xsj-next-done-line { display: flex; align-items: center; gap: 6px; padding: 0 2px; color: var(--success); font-size: 12px; font-weight: 600; }
+.xsj-next-sub { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 4px 0; color: var(--muted); font-size: 12px; }
+.xsj-link { display: inline-flex; align-items: center; gap: 3px; color: var(--brand-text); font-weight: 600; text-decoration: none; }
+.xsj-link:hover { text-decoration: underline; }
 
 /* 按钮：悬停只变色，按下缩到 97% */
 .xsj-btn {

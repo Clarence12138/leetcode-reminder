@@ -1,4 +1,5 @@
 import type { ExtensionRequest } from '../domain/messages';
+import type { BuiltinProblemListId } from '../domain/problem-lists';
 import type {
   Difficulty,
   MasteryRating,
@@ -69,6 +70,7 @@ export class ContentController {
   private notice: ContentNotice = { kind: 'idle' };
   private readonly listeners = new Set<Listener>();
   private retryHandler: (() => Promise<void>) | null = null;
+  private practiceListId: BuiltinProblemListId | null = null;
   /** 卡片周期版本号：关闭、换题、进入新的评分/完成周期都会递增；旧响应据此丢弃。 */
   private epoch = 0;
 
@@ -80,6 +82,10 @@ export class ContentController {
 
   setRetryHandler(handler: () => Promise<void>): void {
     this.retryHandler = handler;
+  }
+
+  setPracticeListId(listId: BuiltinProblemListId | null): void {
+    this.practiceListId = listId;
   }
 
   setMonitoring(monitoring: boolean): void {
@@ -247,9 +253,12 @@ export class ContentController {
   private async loadNext(submissionId: string, problemId: string, ticket: number): Promise<void> {
     let next: NextState;
     try {
+      const payload = this.practiceListId
+        ? { excludeProblemId: problemId, listId: this.practiceListId }
+        : { excludeProblemId: problemId };
       const result = await sendExtensionRequest({
         type: 'review.next',
-        payload: { excludeProblemId: problemId },
+        payload,
       });
       next = { status: 'ready', next: result };
     } catch (error) {

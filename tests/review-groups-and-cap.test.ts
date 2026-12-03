@@ -26,22 +26,35 @@ afterEach(async () => {
 });
 
 describe('内置高频题单', () => {
-  it('Hot 100 / 面试 150 / CodeTop 100 数量准确且无重复 slug', () => {
+  it('Hot 100 / 面试 150 / CodeTop 100 / 剑指 Offer 75 数量准确、元数据完整且无重复 slug', () => {
     expect(BUILTIN_PROBLEM_LISTS.map((list) => list.id)).toEqual([
       'hot-100',
       'top-interview-150',
       'codetop-100',
+      'lcof-75',
     ]);
-    const hot = getBuiltinProblemList('hot-100').slugs;
-    const top150 = getBuiltinProblemList('top-interview-150').slugs;
-    const codetop = getBuiltinProblemList('codetop-100').slugs;
+    const hot = getBuiltinProblemList('hot-100');
+    const top150 = getBuiltinProblemList('top-interview-150');
+    const codetop = getBuiltinProblemList('codetop-100');
+    const lcof = getBuiltinProblemList('lcof-75');
 
-    expect(hot).toHaveLength(100);
-    expect(new Set(hot).size).toBe(100);
-    expect(top150).toHaveLength(150);
-    expect(new Set(top150).size).toBe(150);
-    expect(codetop).toHaveLength(100);
-    expect(new Set(codetop).size).toBe(100);
+    expect(hot.slugs).toHaveLength(100);
+    expect(new Set(hot.slugs).size).toBe(100);
+    expect(top150.slugs).toHaveLength(150);
+    expect(new Set(top150.slugs).size).toBe(150);
+    expect(codetop.slugs).toHaveLength(100);
+    expect(new Set(codetop.slugs).size).toBe(100);
+    expect(lcof.slugs).toHaveLength(75);
+    expect(new Set(lcof.slugs).size).toBe(75);
+    for (const list of BUILTIN_PROBLEM_LISTS) {
+      expect(list.sections.length).toBeGreaterThan(0);
+      expect(list.items.length).toBe(list.slugs.length);
+      for (const item of list.items) {
+        expect(item.frontendId.length).toBeGreaterThan(0);
+        expect(item.title.length).toBeGreaterThan(0);
+        expect(['EASY', 'MEDIUM', 'HARD']).toContain(item.difficulty);
+      }
+    }
   });
 });
 

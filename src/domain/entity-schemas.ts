@@ -28,6 +28,7 @@ export const builtinProblemListIdSchema = z.enum([
   'hot-100',
   'top-interview-150',
   'codetop-100',
+  'lcof-75',
 ]);
 export const requestRetentionSchema = z
   .number()
@@ -149,6 +150,7 @@ export const settingsPatchSchema = z
     defaultRequestRetention: requestRetentionSchema,
     reviewGroups: z.array(reviewGroupSchema).max(MAX_REVIEW_GROUPS),
     autoGroupRules: z.array(autoGroupRuleSchema),
+    activePracticeListId: builtinProblemListIdSchema.nullable(),
   })
   .partial()
   .strict();
@@ -167,6 +169,7 @@ export const settingsSchema = z
     defaultRequestRetention: requestRetentionSchema.default(FSRS_REQUEST_RETENTION),
     reviewGroups: z.array(reviewGroupSchema).max(MAX_REVIEW_GROUPS).default([]),
     autoGroupRules: z.array(autoGroupRuleSchema).default([]),
+    activePracticeListId: builtinProblemListIdSchema.nullable().default(null),
   })
   .strict();
 

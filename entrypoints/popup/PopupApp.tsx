@@ -16,6 +16,7 @@ import { calendarDaysBetween, difficultyLabel, formatInterval } from '../../src/
 import { Icon } from '../../src/ui/Icon';
 import { openDashboard } from '../../src/ui/runtime';
 import { PendingSection } from './PendingSection';
+import { PracticeSection } from './PracticeSection';
 import {
   buildPopupModel,
   fetchPopupData,
@@ -99,6 +100,7 @@ function PopupFooter(): React.ReactElement {
 function PopupContent({ data, error, reload }: { readonly data: PopupData; readonly error: string | null; readonly reload: Reload }): React.ReactElement {
   const model = useMemo(() => buildPopupModel(data), [data]);
   const { settings } = data;
+  const hasReviewTask = Boolean(model.next && model.progress.remaining > 0);
   return (
     <>
       {error !== null && <InlineNotice tone="error">刷新失败：{error}</InlineNotice>}
@@ -106,6 +108,7 @@ function PopupContent({ data, error, reload }: { readonly data: PopupData; reado
       {model.isEmpty ? <WelcomeCard /> : <TodayCard model={model} settings={settings} />}
       <PendingSection pending={model.pending} problemMap={model.problemMap} reload={reload} timezone={settings.timezone} />
       <QueueSection problems={model.todayProblems} settings={settings} />
+      <PracticeSection hasReviewTask={hasReviewTask} practice={model.practice} />
     </>
   );
 }
@@ -147,6 +150,9 @@ function TodayCard({ model, settings }: { readonly model: PopupModel; readonly s
       {progress.backlog > 0 && (
         <Button block onClick={() => openDashboard('#queue')} size="sm">查看积压的 {progress.backlog} 题</Button>
       )}
+      {progress.backlog === 0 && !model.practice && (
+        <Button block icon="layers" onClick={() => openDashboard('#lists')} size="sm">按题单刷题</Button>
+      )}
     </Card>
   );
 }
@@ -186,7 +192,8 @@ function WelcomeCard(): React.ReactElement {
       <EmptyState
         action={(
           <>
-            <Button icon="external" onClick={() => void openInNewTab(LEETCODE_PROBLEMSET_URL)} size="sm" tone="primary">去力扣做题</Button>
+            <Button icon="layers" onClick={() => openDashboard('#lists')} size="sm" tone="primary">按题单刷题</Button>
+            <Button icon="external" onClick={() => void openInNewTab(LEETCODE_PROBLEMSET_URL)} size="sm">去力扣做题</Button>
             <Button icon="download" onClick={() => openDashboard('#settings')} size="sm">导入历史</Button>
           </>
         )}

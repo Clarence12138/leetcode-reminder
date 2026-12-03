@@ -1,0 +1,2179 @@
+{
+  "problems": {
+    "1nzheng-shu-zhong-1chu-xian-de-ci-shu-lcof": {
+      "frontendId": "LCR 162",
+      "title": "数字 1 的个数",
+      "difficulty": "HARD"
+    },
+    "3sum": {
+      "frontendId": "15",
+      "title": "三数之和",
+      "difficulty": "MEDIUM"
+    },
+    "add-binary": {
+      "frontendId": "67",
+      "title": "二进制求和",
+      "difficulty": "MEDIUM"
+    },
+    "add-strings": {
+      "frontendId": "415",
+      "title": "字符串相加",
+      "difficulty": "EASY"
+    },
+    "add-two-numbers": {
+      "frontendId": "2",
+      "title": "两数相加",
+      "difficulty": "MEDIUM"
+    },
+    "average-of-levels-in-binary-tree": {
+      "frontendId": "637",
+      "title": "二叉树的层平均值",
+      "difficulty": "EASY"
+    },
+    "ba-shu-zi-fan-yi-cheng-zi-fu-chuan-lcof": {
+      "frontendId": "LCR 165",
+      "title": "解密数字",
+      "difficulty": "MEDIUM"
+    },
+    "ba-shu-zu-pai-cheng-zui-xiao-de-shu-lcof": {
+      "frontendId": "LCR 164",
+      "title": "破解闯关密码",
+      "difficulty": "MEDIUM"
+    },
+    "ba-zi-fu-chuan-zhuan-huan-cheng-zheng-shu-lcof": {
+      "frontendId": "LCR 192",
+      "title": "把字符串转换成整数 (atoi)",
+      "difficulty": "MEDIUM"
+    },
+    "balanced-binary-tree": {
+      "frontendId": "110",
+      "title": "平衡二叉树",
+      "difficulty": "EASY"
+    },
+    "bao-han-minhan-shu-de-zhan-lcof": {
+      "frontendId": "LCR 147",
+      "title": "最小栈",
+      "difficulty": "EASY"
+    },
+    "basic-calculator": {
+      "frontendId": "224",
+      "title": "基本计算器",
+      "difficulty": "HARD"
+    },
+    "basic-calculator-ii": {
+      "frontendId": "227",
+      "title": "基本计算器 II",
+      "difficulty": "MEDIUM"
+    },
+    "best-time-to-buy-and-sell-stock": {
+      "frontendId": "121",
+      "title": "买卖股票的最佳时机",
+      "difficulty": "EASY"
+    },
+    "best-time-to-buy-and-sell-stock-ii": {
+      "frontendId": "122",
+      "title": "买卖股票的最佳时机 II",
+      "difficulty": "MEDIUM"
+    },
+    "best-time-to-buy-and-sell-stock-iii": {
+      "frontendId": "123",
+      "title": "买卖股票的最佳时机 III",
+      "difficulty": "HARD"
+    },
+    "best-time-to-buy-and-sell-stock-iv": {
+      "frontendId": "188",
+      "title": "买卖股票的最佳时机 IV",
+      "difficulty": "HARD"
+    },
+    "biao-shi-shu-zhi-de-zi-fu-chuan-lcof": {
+      "frontendId": "LCR 138",
+      "title": "有效数字",
+      "difficulty": "MEDIUM"
+    },
+    "binary-search": {
+      "frontendId": "704",
+      "title": "二分查找",
+      "difficulty": "EASY"
+    },
+    "binary-search-tree-iterator": {
+      "frontendId": "173",
+      "title": "二叉搜索树迭代器",
+      "difficulty": "MEDIUM"
+    },
+    "binary-tree-inorder-traversal": {
+      "frontendId": "94",
+      "title": "二叉树的中序遍历",
+      "difficulty": "EASY"
+    },
+    "binary-tree-level-order-traversal": {
+      "frontendId": "102",
+      "title": "二叉树的层序遍历",
+      "difficulty": "MEDIUM"
+    },
+    "binary-tree-maximum-path-sum": {
+      "frontendId": "124",
+      "title": "二叉树中的最大路径和",
+      "difficulty": "HARD"
+    },
+    "binary-tree-right-side-view": {
+      "frontendId": "199",
+      "title": "二叉树的右视图",
+      "difficulty": "MEDIUM"
+    },
+    "binary-tree-zigzag-level-order-traversal": {
+      "frontendId": "103",
+      "title": "二叉树的锯齿形层序遍历",
+      "difficulty": "MEDIUM"
+    },
+    "bitwise-and-of-numbers-range": {
+      "frontendId": "201",
+      "title": "数字范围按位与",
+      "difficulty": "MEDIUM"
+    },
+    "bu-ke-pai-zhong-de-shun-zi-lcof": {
+      "frontendId": "LCR 186",
+      "title": "文物朝代判断",
+      "difficulty": "EASY"
+    },
+    "bu-yong-jia-jian-cheng-chu-zuo-jia-fa-lcof": {
+      "frontendId": "LCR 190",
+      "title": "加密运算",
+      "difficulty": "EASY"
+    },
+    "candy": {
+      "frontendId": "135",
+      "title": "分发糖果",
+      "difficulty": "HARD"
+    },
+    "check-completeness-of-a-binary-tree": {
+      "frontendId": "958",
+      "title": "二叉树的完全性检验",
+      "difficulty": "MEDIUM"
+    },
+    "chou-shu-lcof": {
+      "frontendId": "LCR 168",
+      "title": "丑数",
+      "difficulty": "MEDIUM"
+    },
+    "climbing-stairs": {
+      "frontendId": "70",
+      "title": "爬楼梯",
+      "difficulty": "EASY"
+    },
+    "clone-graph": {
+      "frontendId": "133",
+      "title": "克隆图",
+      "difficulty": "MEDIUM"
+    },
+    "coin-change": {
+      "frontendId": "322",
+      "title": "零钱兑换",
+      "difficulty": "MEDIUM"
+    },
+    "combination-sum": {
+      "frontendId": "39",
+      "title": "组合总和",
+      "difficulty": "MEDIUM"
+    },
+    "combinations": {
+      "frontendId": "77",
+      "title": "组合",
+      "difficulty": "MEDIUM"
+    },
+    "compare-version-numbers": {
+      "frontendId": "165",
+      "title": "比较版本号",
+      "difficulty": "MEDIUM"
+    },
+    "cong-shang-dao-xia-da-yin-er-cha-shu-ii-lcof": {
+      "frontendId": "LCR 150",
+      "title": "彩灯装饰记录 II",
+      "difficulty": "EASY"
+    },
+    "cong-shang-dao-xia-da-yin-er-cha-shu-iii-lcof": {
+      "frontendId": "LCR 151",
+      "title": "彩灯装饰记录 III",
+      "difficulty": "MEDIUM"
+    },
+    "cong-shang-dao-xia-da-yin-er-cha-shu-lcof": {
+      "frontendId": "LCR 149",
+      "title": "彩灯装饰记录 I",
+      "difficulty": "MEDIUM"
+    },
+    "cong-wei-dao-tou-da-yin-lian-biao-lcof": {
+      "frontendId": "LCR 123",
+      "title": "图书整理 I",
+      "difficulty": "EASY"
+    },
+    "construct-binary-tree-from-inorder-and-postorder-traversal": {
+      "frontendId": "106",
+      "title": "从中序与后序遍历序列构造二叉树",
+      "difficulty": "MEDIUM"
+    },
+    "construct-binary-tree-from-preorder-and-inorder-traversal": {
+      "frontendId": "105",
+      "title": "从前序与中序遍历序列构造二叉树",
+      "difficulty": "MEDIUM"
+    },
+    "construct-quad-tree": {
+      "frontendId": "427",
+      "title": "建立四叉树",
+      "difficulty": "MEDIUM"
+    },
+    "container-with-most-water": {
+      "frontendId": "11",
+      "title": "盛最多水的容器",
+      "difficulty": "MEDIUM"
+    },
+    "contains-duplicate-ii": {
+      "frontendId": "219",
+      "title": "存在重复元素 II",
+      "difficulty": "EASY"
+    },
+    "convert-sorted-array-to-binary-search-tree": {
+      "frontendId": "108",
+      "title": "将有序数组转换为二叉搜索树",
+      "difficulty": "EASY"
+    },
+    "copy-list-with-random-pointer": {
+      "frontendId": "138",
+      "title": "随机链表的复制",
+      "difficulty": "MEDIUM"
+    },
+    "count-complete-tree-nodes": {
+      "frontendId": "222",
+      "title": "完全二叉树的节点个数",
+      "difficulty": "MEDIUM"
+    },
+    "course-schedule": {
+      "frontendId": "207",
+      "title": "课程表",
+      "difficulty": "MEDIUM"
+    },
+    "course-schedule-ii": {
+      "frontendId": "210",
+      "title": "课程表 II",
+      "difficulty": "MEDIUM"
+    },
+    "da-yin-cong-1dao-zui-da-de-nwei-shu-lcof": {
+      "frontendId": "LCR 135",
+      "title": "报数",
+      "difficulty": "EASY"
+    },
+    "daily-temperatures": {
+      "frontendId": "739",
+      "title": "每日温度",
+      "difficulty": "MEDIUM"
+    },
+    "decode-string": {
+      "frontendId": "394",
+      "title": "字符串解码",
+      "difficulty": "MEDIUM"
+    },
+    "design-add-and-search-words-data-structure": {
+      "frontendId": "211",
+      "title": "添加与搜索单词 - 数据结构设计",
+      "difficulty": "MEDIUM"
+    },
+    "di-yi-ge-zhi-chu-xian-yi-ci-de-zi-fu-lcof": {
+      "frontendId": "LCR 169",
+      "title": "招式拆解 II",
+      "difficulty": "EASY"
+    },
+    "diameter-of-binary-tree": {
+      "frontendId": "543",
+      "title": "二叉树的直径",
+      "difficulty": "EASY"
+    },
+    "diao-zheng-shu-zu-shun-xu-shi-qi-shu-wei-yu-ou-shu-qian-mian-lcof": {
+      "frontendId": "LCR 139",
+      "title": "训练计划 I",
+      "difficulty": "EASY"
+    },
+    "dui-cheng-de-er-cha-shu-lcof": {
+      "frontendId": "LCR 145",
+      "title": "判断对称二叉树",
+      "difficulty": "EASY"
+    },
+    "dui-lie-de-zui-da-zhi-lcof": {
+      "frontendId": "LCR 184",
+      "title": "设计自助结算系统",
+      "difficulty": "MEDIUM"
+    },
+    "edit-distance": {
+      "frontendId": "72",
+      "title": "编辑距离",
+      "difficulty": "MEDIUM"
+    },
+    "er-cha-shu-de-jing-xiang-lcof": {
+      "frontendId": "LCR 144",
+      "title": "翻转二叉树",
+      "difficulty": "EASY"
+    },
+    "er-cha-shu-de-shen-du-lcof": {
+      "frontendId": "LCR 175",
+      "title": "计算二叉树的深度",
+      "difficulty": "EASY"
+    },
+    "er-cha-shu-de-zui-jin-gong-gong-zu-xian-lcof": {
+      "frontendId": "LCR 194",
+      "title": "二叉树的最近公共祖先",
+      "difficulty": "EASY"
+    },
+    "er-cha-shu-zhong-he-wei-mou-yi-zhi-de-lu-jing-lcof": {
+      "frontendId": "LCR 153",
+      "title": "二叉树中和为目标值的路径",
+      "difficulty": "MEDIUM"
+    },
+    "er-cha-sou-suo-shu-de-di-kda-jie-dian-lcof": {
+      "frontendId": "LCR 174",
+      "title": "寻找二叉搜索树中的目标节点",
+      "difficulty": "EASY"
+    },
+    "er-cha-sou-suo-shu-de-hou-xu-bian-li-xu-lie-lcof": {
+      "frontendId": "LCR 152",
+      "title": "验证二叉搜索树的后序遍历序列",
+      "difficulty": "MEDIUM"
+    },
+    "er-cha-sou-suo-shu-de-zui-jin-gong-gong-zu-xian-lcof": {
+      "frontendId": "LCR 193",
+      "title": "二叉搜索树的最近公共祖先",
+      "difficulty": "EASY"
+    },
+    "er-cha-sou-suo-shu-yu-shuang-xiang-lian-biao-lcof": {
+      "frontendId": "LCR 155",
+      "title": "将二叉搜索树转化为排序的双向链表",
+      "difficulty": "MEDIUM"
+    },
+    "er-jin-zhi-zhong-1de-ge-shu-lcof": {
+      "frontendId": "LCR 133",
+      "title": "位 1 的个数",
+      "difficulty": "EASY"
+    },
+    "er-wei-shu-zu-zhong-de-cha-zhao-lcof": {
+      "frontendId": "LCR 121",
+      "title": "寻找目标值 - 二维数组",
+      "difficulty": "MEDIUM"
+    },
+    "evaluate-division": {
+      "frontendId": "399",
+      "title": "除法求值",
+      "difficulty": "MEDIUM"
+    },
+    "evaluate-reverse-polish-notation": {
+      "frontendId": "150",
+      "title": "逆波兰表达式求值",
+      "difficulty": "MEDIUM"
+    },
+    "factorial-trailing-zeroes": {
+      "frontendId": "172",
+      "title": "阶乘后的零",
+      "difficulty": "MEDIUM"
+    },
+    "fan-zhuan-dan-ci-shun-xu-lcof": {
+      "frontendId": "LCR 181",
+      "title": "字符串中的单词反转",
+      "difficulty": "EASY"
+    },
+    "fan-zhuan-lian-biao-lcof": {
+      "frontendId": "LCR 141",
+      "title": "训练计划 III",
+      "difficulty": "EASY"
+    },
+    "fei-bo-na-qi-shu-lie-lcof": {
+      "frontendId": "LCR 126",
+      "title": "斐波那契数",
+      "difficulty": "EASY"
+    },
+    "find-all-anagrams-in-a-string": {
+      "frontendId": "438",
+      "title": "找到字符串中所有字母异位词",
+      "difficulty": "MEDIUM"
+    },
+    "find-first-and-last-position-of-element-in-sorted-array": {
+      "frontendId": "34",
+      "title": "在排序数组中查找元素的第一个和最后一个位置",
+      "difficulty": "MEDIUM"
+    },
+    "find-k-pairs-with-smallest-sums": {
+      "frontendId": "373",
+      "title": "查找和最小的 K 对数字",
+      "difficulty": "MEDIUM"
+    },
+    "find-median-from-data-stream": {
+      "frontendId": "295",
+      "title": "数据流的中位数",
+      "difficulty": "HARD"
+    },
+    "find-minimum-in-rotated-sorted-array": {
+      "frontendId": "153",
+      "title": "寻找旋转排序数组中的最小值",
+      "difficulty": "MEDIUM"
+    },
+    "find-peak-element": {
+      "frontendId": "162",
+      "title": "寻找峰值",
+      "difficulty": "MEDIUM"
+    },
+    "find-the-duplicate-number": {
+      "frontendId": "287",
+      "title": "寻找重复数",
+      "difficulty": "MEDIUM"
+    },
+    "find-the-index-of-the-first-occurrence-in-a-string": {
+      "frontendId": "28",
+      "title": "找出字符串中第一个匹配项的下标",
+      "difficulty": "EASY"
+    },
+    "first-missing-positive": {
+      "frontendId": "41",
+      "title": "缺失的第一个正数",
+      "difficulty": "HARD"
+    },
+    "flatten-binary-tree-to-linked-list": {
+      "frontendId": "114",
+      "title": "二叉树展开为链表",
+      "difficulty": "MEDIUM"
+    },
+    "fu-za-lian-biao-de-fu-zhi-lcof": {
+      "frontendId": "LCR 154",
+      "title": "复杂链表的复制",
+      "difficulty": "MEDIUM"
+    },
+    "game-of-life": {
+      "frontendId": "289",
+      "title": "生命游戏",
+      "difficulty": "MEDIUM"
+    },
+    "gas-station": {
+      "frontendId": "134",
+      "title": "加油站",
+      "difficulty": "MEDIUM"
+    },
+    "generate-parentheses": {
+      "frontendId": "22",
+      "title": "括号生成",
+      "difficulty": "MEDIUM"
+    },
+    "gou-jian-cheng-ji-shu-zu-lcof": {
+      "frontendId": "LCR 191",
+      "title": "按规则计算统计结果",
+      "difficulty": "MEDIUM"
+    },
+    "group-anagrams": {
+      "frontendId": "49",
+      "title": "字母异位词分组",
+      "difficulty": "MEDIUM"
+    },
+    "gu-piao-de-zui-da-li-run-lcof": {
+      "frontendId": "LCR 188",
+      "title": "买卖芯片的最佳时机",
+      "difficulty": "MEDIUM"
+    },
+    "h-index": {
+      "frontendId": "274",
+      "title": "H 指数",
+      "difficulty": "MEDIUM"
+    },
+    "happy-number": {
+      "frontendId": "202",
+      "title": "快乐数",
+      "difficulty": "EASY"
+    },
+    "he-bing-liang-ge-pai-xu-de-lian-biao-lcof": {
+      "frontendId": "LCR 142",
+      "title": "训练计划 IV",
+      "difficulty": "EASY"
+    },
+    "he-wei-sde-lian-xu-zheng-shu-xu-lie-lcof": {
+      "frontendId": "LCR 180",
+      "title": "文件组合",
+      "difficulty": "EASY"
+    },
+    "he-wei-sde-liang-ge-shu-zi-lcof": {
+      "frontendId": "LCR 179",
+      "title": "查找总价格为目标值的两个商品",
+      "difficulty": "EASY"
+    },
+    "house-robber": {
+      "frontendId": "198",
+      "title": "打家劫舍",
+      "difficulty": "MEDIUM"
+    },
+    "hua-dong-chuang-kou-de-zui-da-zhi-lcof": {
+      "frontendId": "LCR 183",
+      "title": "望远镜中最高的海拔",
+      "difficulty": "HARD"
+    },
+    "implement-queue-using-stacks": {
+      "frontendId": "232",
+      "title": "用栈实现队列",
+      "difficulty": "EASY"
+    },
+    "implement-rand10-using-rand7": {
+      "frontendId": "470",
+      "title": "用 Rand7() 实现 Rand10()",
+      "difficulty": "MEDIUM"
+    },
+    "implement-trie-prefix-tree": {
+      "frontendId": "208",
+      "title": "实现 Trie (前缀树)",
+      "difficulty": "MEDIUM"
+    },
+    "insert-delete-getrandom-o1": {
+      "frontendId": "380",
+      "title": "O(1) 时间插入、删除和获取随机元素",
+      "difficulty": "MEDIUM"
+    },
+    "insert-interval": {
+      "frontendId": "57",
+      "title": "插入区间",
+      "difficulty": "MEDIUM"
+    },
+    "integer-to-roman": {
+      "frontendId": "12",
+      "title": "整数转罗马数字",
+      "difficulty": "MEDIUM"
+    },
+    "interleaving-string": {
+      "frontendId": "97",
+      "title": "交错字符串",
+      "difficulty": "MEDIUM"
+    },
+    "intersection-of-two-linked-lists": {
+      "frontendId": "160",
+      "title": "相交链表",
+      "difficulty": "EASY"
+    },
+    "invert-binary-tree": {
+      "frontendId": "226",
+      "title": "翻转二叉树",
+      "difficulty": "EASY"
+    },
+    "ipo": {
+      "frontendId": "502",
+      "title": "IPO",
+      "difficulty": "HARD"
+    },
+    "is-subsequence": {
+      "frontendId": "392",
+      "title": "判断子序列",
+      "difficulty": "EASY"
+    },
+    "isomorphic-strings": {
+      "frontendId": "205",
+      "title": "同构字符串",
+      "difficulty": "EASY"
+    },
+    "ji-qi-ren-de-yun-dong-fan-wei-lcof": {
+      "frontendId": "LCR 130",
+      "title": "衣橱整理",
+      "difficulty": "MEDIUM"
+    },
+    "jian-sheng-zi-ii-lcof": {
+      "frontendId": "LCR 132",
+      "title": "砍竹子 II",
+      "difficulty": "MEDIUM"
+    },
+    "jian-sheng-zi-lcof": {
+      "frontendId": "LCR 131",
+      "title": "砍竹子 I",
+      "difficulty": "MEDIUM"
+    },
+    "ju-zhen-zhong-de-lu-jing-lcof": {
+      "frontendId": "LCR 129",
+      "title": "字母迷宫",
+      "difficulty": "MEDIUM"
+    },
+    "jump-game": {
+      "frontendId": "55",
+      "title": "跳跃游戏",
+      "difficulty": "MEDIUM"
+    },
+    "jump-game-ii": {
+      "frontendId": "45",
+      "title": "跳跃游戏 II",
+      "difficulty": "MEDIUM"
+    },
+    "kth-largest-element-in-an-array": {
+      "frontendId": "215",
+      "title": "数组中的第K个最大元素",
+      "difficulty": "MEDIUM"
+    },
+    "kth-smallest-element-in-a-bst": {
+      "frontendId": "230",
+      "title": "二叉搜索树中第 K 小的元素",
+      "difficulty": "MEDIUM"
+    },
+    "largest-number": {
+      "frontendId": "179",
+      "title": "最大数",
+      "difficulty": "MEDIUM"
+    },
+    "largest-rectangle-in-histogram": {
+      "frontendId": "84",
+      "title": "柱状图中最大的矩形",
+      "difficulty": "HARD"
+    },
+    "length-of-last-word": {
+      "frontendId": "58",
+      "title": "最后一个单词的长度",
+      "difficulty": "EASY"
+    },
+    "letter-combinations-of-a-phone-number": {
+      "frontendId": "17",
+      "title": "电话号码的字母组合",
+      "difficulty": "MEDIUM"
+    },
+    "lfu-cache": {
+      "frontendId": "460",
+      "title": "LFU 缓存",
+      "difficulty": "HARD"
+    },
+    "li-wu-de-zui-da-jie-zhi-lcof": {
+      "frontendId": "LCR 166",
+      "title": "珠宝的最高价值",
+      "difficulty": "MEDIUM"
+    },
+    "lian-biao-zhong-dao-shu-di-kge-jie-dian-lcof": {
+      "frontendId": "LCR 140",
+      "title": "训练计划 II",
+      "difficulty": "EASY"
+    },
+    "lian-xu-zi-shu-zu-de-zui-da-he-lcof": {
+      "frontendId": "LCR 161",
+      "title": "连续天数的最高销售额",
+      "difficulty": "EASY"
+    },
+    "liang-ge-lian-biao-de-di-yi-ge-gong-gong-jie-dian-lcof": {
+      "frontendId": "LCR 171",
+      "title": "训练计划 V",
+      "difficulty": "EASY"
+    },
+    "linked-list-cycle": {
+      "frontendId": "141",
+      "title": "环形链表",
+      "difficulty": "EASY"
+    },
+    "linked-list-cycle-ii": {
+      "frontendId": "142",
+      "title": "环形链表 II",
+      "difficulty": "MEDIUM"
+    },
+    "longest-common-prefix": {
+      "frontendId": "14",
+      "title": "最长公共前缀",
+      "difficulty": "EASY"
+    },
+    "longest-common-subsequence": {
+      "frontendId": "1143",
+      "title": "最长公共子序列",
+      "difficulty": "MEDIUM"
+    },
+    "longest-consecutive-sequence": {
+      "frontendId": "128",
+      "title": "最长连续序列",
+      "difficulty": "MEDIUM"
+    },
+    "longest-increasing-subsequence": {
+      "frontendId": "300",
+      "title": "最长递增子序列",
+      "difficulty": "MEDIUM"
+    },
+    "longest-palindromic-substring": {
+      "frontendId": "5",
+      "title": "最长回文子串",
+      "difficulty": "MEDIUM"
+    },
+    "longest-substring-without-repeating-characters": {
+      "frontendId": "3",
+      "title": "无重复字符的最长子串",
+      "difficulty": "MEDIUM"
+    },
+    "longest-valid-parentheses": {
+      "frontendId": "32",
+      "title": "最长有效括号",
+      "difficulty": "HARD"
+    },
+    "lowest-common-ancestor-of-a-binary-tree": {
+      "frontendId": "236",
+      "title": "二叉树的最近公共祖先",
+      "difficulty": "MEDIUM"
+    },
+    "lru-cache": {
+      "frontendId": "146",
+      "title": "LRU 缓存",
+      "difficulty": "MEDIUM"
+    },
+    "majority-element": {
+      "frontendId": "169",
+      "title": "多数元素",
+      "difficulty": "EASY"
+    },
+    "max-points-on-a-line": {
+      "frontendId": "149",
+      "title": "直线上最多的点数",
+      "difficulty": "HARD"
+    },
+    "maximal-square": {
+      "frontendId": "221",
+      "title": "最大正方形",
+      "difficulty": "MEDIUM"
+    },
+    "maximum-depth-of-binary-tree": {
+      "frontendId": "104",
+      "title": "二叉树的最大深度",
+      "difficulty": "EASY"
+    },
+    "maximum-length-of-repeated-subarray": {
+      "frontendId": "718",
+      "title": "最长重复子数组",
+      "difficulty": "MEDIUM"
+    },
+    "maximum-product-subarray": {
+      "frontendId": "152",
+      "title": "乘积最大子数组",
+      "difficulty": "MEDIUM"
+    },
+    "maximum-subarray": {
+      "frontendId": "53",
+      "title": "最大子数组和",
+      "difficulty": "MEDIUM"
+    },
+    "maximum-sum-circular-subarray": {
+      "frontendId": "918",
+      "title": "环形子数组的最大和",
+      "difficulty": "MEDIUM"
+    },
+    "maximum-width-of-binary-tree": {
+      "frontendId": "662",
+      "title": "二叉树最大宽度",
+      "difficulty": "MEDIUM"
+    },
+    "median-of-two-sorted-arrays": {
+      "frontendId": "4",
+      "title": "寻找两个正序数组的中位数",
+      "difficulty": "HARD"
+    },
+    "merge-intervals": {
+      "frontendId": "56",
+      "title": "合并区间",
+      "difficulty": "MEDIUM"
+    },
+    "merge-k-sorted-lists": {
+      "frontendId": "23",
+      "title": "合并 K 个升序链表",
+      "difficulty": "HARD"
+    },
+    "merge-sorted-array": {
+      "frontendId": "88",
+      "title": "合并两个有序数组",
+      "difficulty": "EASY"
+    },
+    "merge-two-sorted-lists": {
+      "frontendId": "21",
+      "title": "合并两个有序链表",
+      "difficulty": "EASY"
+    },
+    "min-stack": {
+      "frontendId": "155",
+      "title": "最小栈",
+      "difficulty": "MEDIUM"
+    },
+    "minimum-absolute-difference-in-bst": {
+      "frontendId": "530",
+      "title": "二叉搜索树的最小绝对差",
+      "difficulty": "EASY"
+    },
+    "minimum-genetic-mutation": {
+      "frontendId": "433",
+      "title": "最小基因变化",
+      "difficulty": "MEDIUM"
+    },
+    "minimum-number-of-arrows-to-burst-balloons": {
+      "frontendId": "452",
+      "title": "用最少数量的箭引爆气球",
+      "difficulty": "MEDIUM"
+    },
+    "minimum-path-sum": {
+      "frontendId": "64",
+      "title": "最小路径和",
+      "difficulty": "MEDIUM"
+    },
+    "minimum-size-subarray-sum": {
+      "frontendId": "209",
+      "title": "长度最小的子数组",
+      "difficulty": "MEDIUM"
+    },
+    "minimum-window-substring": {
+      "frontendId": "76",
+      "title": "最小覆盖子串",
+      "difficulty": "HARD"
+    },
+    "move-zeroes": {
+      "frontendId": "283",
+      "title": "移动零",
+      "difficulty": "EASY"
+    },
+    "multiply-strings": {
+      "frontendId": "43",
+      "title": "字符串相乘",
+      "difficulty": "MEDIUM"
+    },
+    "n-queens": {
+      "frontendId": "51",
+      "title": "N 皇后",
+      "difficulty": "HARD"
+    },
+    "n-queens-ii": {
+      "frontendId": "52",
+      "title": "N 皇后 II",
+      "difficulty": "HARD"
+    },
+    "next-permutation": {
+      "frontendId": "31",
+      "title": "下一个排列",
+      "difficulty": "MEDIUM"
+    },
+    "nge-tou-zi-de-dian-shu-lcof": {
+      "frontendId": "LCR 185",
+      "title": "统计结果概率",
+      "difficulty": "MEDIUM"
+    },
+    "number-of-1-bits": {
+      "frontendId": "191",
+      "title": "位1的个数",
+      "difficulty": "EASY"
+    },
+    "number-of-islands": {
+      "frontendId": "200",
+      "title": "岛屿数量",
+      "difficulty": "MEDIUM"
+    },
+    "palindrome-linked-list": {
+      "frontendId": "234",
+      "title": "回文链表",
+      "difficulty": "EASY"
+    },
+    "palindrome-number": {
+      "frontendId": "9",
+      "title": "回文数",
+      "difficulty": "EASY"
+    },
+    "palindrome-partitioning": {
+      "frontendId": "131",
+      "title": "分割回文串",
+      "difficulty": "MEDIUM"
+    },
+    "partition-equal-subset-sum": {
+      "frontendId": "416",
+      "title": "分割等和子集",
+      "difficulty": "MEDIUM"
+    },
+    "partition-labels": {
+      "frontendId": "763",
+      "title": "划分字母区间",
+      "difficulty": "MEDIUM"
+    },
+    "partition-list": {
+      "frontendId": "86",
+      "title": "分隔链表",
+      "difficulty": "MEDIUM"
+    },
+    "pascals-triangle": {
+      "frontendId": "118",
+      "title": "杨辉三角",
+      "difficulty": "EASY"
+    },
+    "path-sum": {
+      "frontendId": "112",
+      "title": "路径总和",
+      "difficulty": "EASY"
+    },
+    "path-sum-ii": {
+      "frontendId": "113",
+      "title": "路径总和 II",
+      "difficulty": "MEDIUM"
+    },
+    "path-sum-iii": {
+      "frontendId": "437",
+      "title": "路径总和 III",
+      "difficulty": "MEDIUM"
+    },
+    "perfect-squares": {
+      "frontendId": "279",
+      "title": "完全平方数",
+      "difficulty": "MEDIUM"
+    },
+    "permutations": {
+      "frontendId": "46",
+      "title": "全排列",
+      "difficulty": "MEDIUM"
+    },
+    "ping-heng-er-cha-shu-lcof": {
+      "frontendId": "LCR 176",
+      "title": "判断是否为平衡二叉树",
+      "difficulty": "EASY"
+    },
+    "plus-one": {
+      "frontendId": "66",
+      "title": "加一",
+      "difficulty": "EASY"
+    },
+    "populating-next-right-pointers-in-each-node-ii": {
+      "frontendId": "117",
+      "title": "填充每个节点的下一个右侧节点指针 II",
+      "difficulty": "MEDIUM"
+    },
+    "powx-n": {
+      "frontendId": "50",
+      "title": "Pow(x, n)",
+      "difficulty": "MEDIUM"
+    },
+    "product-of-array-except-self": {
+      "frontendId": "238",
+      "title": "除了自身以外数组的乘积",
+      "difficulty": "MEDIUM"
+    },
+    "qing-wa-tiao-tai-jie-wen-ti-lcof": {
+      "frontendId": "LCR 127",
+      "title": "跳跃训练",
+      "difficulty": "EASY"
+    },
+    "qiu-12n-lcof": {
+      "frontendId": "LCR 189",
+      "title": "设计机械累加器",
+      "difficulty": "MEDIUM"
+    },
+    "que-shi-de-shu-zi-lcof": {
+      "frontendId": "LCR 173",
+      "title": "点名",
+      "difficulty": "EASY"
+    },
+    "ransom-note": {
+      "frontendId": "383",
+      "title": "赎金信",
+      "difficulty": "EASY"
+    },
+    "remove-duplicates-from-sorted-array": {
+      "frontendId": "26",
+      "title": "删除有序数组中的重复项",
+      "difficulty": "EASY"
+    },
+    "remove-duplicates-from-sorted-array-ii": {
+      "frontendId": "80",
+      "title": "删除有序数组中的重复项 II",
+      "difficulty": "MEDIUM"
+    },
+    "remove-duplicates-from-sorted-list-ii": {
+      "frontendId": "82",
+      "title": "删除排序链表中的重复元素 II",
+      "difficulty": "MEDIUM"
+    },
+    "remove-element": {
+      "frontendId": "27",
+      "title": "移除元素",
+      "difficulty": "EASY"
+    },
+    "remove-nth-node-from-end-of-list": {
+      "frontendId": "19",
+      "title": "删除链表的倒数第 N 个结点",
+      "difficulty": "MEDIUM"
+    },
+    "reorder-list": {
+      "frontendId": "143",
+      "title": "重排链表",
+      "difficulty": "MEDIUM"
+    },
+    "restore-ip-addresses": {
+      "frontendId": "93",
+      "title": "复原 IP 地址",
+      "difficulty": "MEDIUM"
+    },
+    "reverse-bits": {
+      "frontendId": "190",
+      "title": "颠倒二进制位",
+      "difficulty": "EASY"
+    },
+    "reverse-linked-list": {
+      "frontendId": "206",
+      "title": "反转链表",
+      "difficulty": "EASY"
+    },
+    "reverse-linked-list-ii": {
+      "frontendId": "92",
+      "title": "反转链表 II",
+      "difficulty": "MEDIUM"
+    },
+    "reverse-nodes-in-k-group": {
+      "frontendId": "25",
+      "title": "K 个一组翻转链表",
+      "difficulty": "HARD"
+    },
+    "reverse-words-in-a-string": {
+      "frontendId": "151",
+      "title": "反转字符串中的单词",
+      "difficulty": "MEDIUM"
+    },
+    "roman-to-integer": {
+      "frontendId": "13",
+      "title": "罗马数字转整数",
+      "difficulty": "EASY"
+    },
+    "rotate-array": {
+      "frontendId": "189",
+      "title": "轮转数组",
+      "difficulty": "MEDIUM"
+    },
+    "rotate-image": {
+      "frontendId": "48",
+      "title": "旋转图像",
+      "difficulty": "MEDIUM"
+    },
+    "rotate-list": {
+      "frontendId": "61",
+      "title": "旋转链表",
+      "difficulty": "MEDIUM"
+    },
+    "rotting-oranges": {
+      "frontendId": "994",
+      "title": "腐烂的橘子",
+      "difficulty": "MEDIUM"
+    },
+    "same-tree": {
+      "frontendId": "100",
+      "title": "相同的树",
+      "difficulty": "EASY"
+    },
+    "search-a-2d-matrix": {
+      "frontendId": "74",
+      "title": "搜索二维矩阵",
+      "difficulty": "MEDIUM"
+    },
+    "search-a-2d-matrix-ii": {
+      "frontendId": "240",
+      "title": "搜索二维矩阵 II",
+      "difficulty": "MEDIUM"
+    },
+    "search-in-rotated-sorted-array": {
+      "frontendId": "33",
+      "title": "搜索旋转排序数组",
+      "difficulty": "MEDIUM"
+    },
+    "search-insert-position": {
+      "frontendId": "35",
+      "title": "搜索插入位置",
+      "difficulty": "EASY"
+    },
+    "set-matrix-zeroes": {
+      "frontendId": "73",
+      "title": "矩阵置零",
+      "difficulty": "MEDIUM"
+    },
+    "shan-chu-lian-biao-de-jie-dian-lcof": {
+      "frontendId": "LCR 136",
+      "title": "删除链表的节点",
+      "difficulty": "EASY"
+    },
+    "shu-de-zi-jie-gou-lcof": {
+      "frontendId": "LCR 143",
+      "title": "子结构判断",
+      "difficulty": "MEDIUM"
+    },
+    "shu-ju-liu-zhong-de-zhong-wei-shu-lcof": {
+      "frontendId": "LCR 160",
+      "title": "数据流中的中位数",
+      "difficulty": "HARD"
+    },
+    "shu-zhi-de-zheng-shu-ci-fang-lcof": {
+      "frontendId": "LCR 134",
+      "title": "Pow(x, n)",
+      "difficulty": "MEDIUM"
+    },
+    "shu-zi-xu-lie-zhong-mou-yi-wei-de-shu-zi-lcof": {
+      "frontendId": "LCR 163",
+      "title": "找到第 k 位数字",
+      "difficulty": "MEDIUM"
+    },
+    "shu-zu-zhong-chu-xian-ci-shu-chao-guo-yi-ban-de-shu-zi-lcof": {
+      "frontendId": "LCR 158",
+      "title": "库存管理 II",
+      "difficulty": "EASY"
+    },
+    "shu-zu-zhong-de-ni-xu-dui-lcof": {
+      "frontendId": "LCR 170",
+      "title": "交易逆序对的总数",
+      "difficulty": "HARD"
+    },
+    "shu-zu-zhong-shu-zi-chu-xian-de-ci-shu-ii-lcof": {
+      "frontendId": "LCR 178",
+      "title": "训练计划 VI",
+      "difficulty": "MEDIUM"
+    },
+    "shu-zu-zhong-shu-zi-chu-xian-de-ci-shu-lcof": {
+      "frontendId": "LCR 177",
+      "title": "撞色搭配",
+      "difficulty": "MEDIUM"
+    },
+    "shu-zu-zhong-zhong-fu-de-shu-zi-lcof": {
+      "frontendId": "LCR 120",
+      "title": "寻找文件副本",
+      "difficulty": "EASY"
+    },
+    "shun-shi-zhen-da-yin-ju-zhen-lcof": {
+      "frontendId": "LCR 146",
+      "title": "螺旋遍历二维数组",
+      "difficulty": "EASY"
+    },
+    "simplify-path": {
+      "frontendId": "71",
+      "title": "简化路径",
+      "difficulty": "MEDIUM"
+    },
+    "single-number": {
+      "frontendId": "136",
+      "title": "只出现一次的数字",
+      "difficulty": "EASY"
+    },
+    "single-number-ii": {
+      "frontendId": "137",
+      "title": "只出现一次的数字 II",
+      "difficulty": "MEDIUM"
+    },
+    "sliding-window-maximum": {
+      "frontendId": "239",
+      "title": "滑动窗口最大值",
+      "difficulty": "HARD"
+    },
+    "snakes-and-ladders": {
+      "frontendId": "909",
+      "title": "蛇梯棋",
+      "difficulty": "MEDIUM"
+    },
+    "sort-an-array": {
+      "frontendId": "912",
+      "title": "排序数组",
+      "difficulty": "MEDIUM"
+    },
+    "sort-colors": {
+      "frontendId": "75",
+      "title": "颜色分类",
+      "difficulty": "MEDIUM"
+    },
+    "sort-list": {
+      "frontendId": "148",
+      "title": "排序链表",
+      "difficulty": "MEDIUM"
+    },
+    "spiral-matrix": {
+      "frontendId": "54",
+      "title": "螺旋矩阵",
+      "difficulty": "MEDIUM"
+    },
+    "sqrtx": {
+      "frontendId": "69",
+      "title": "x 的平方根 ",
+      "difficulty": "EASY"
+    },
+    "string-to-integer-atoi": {
+      "frontendId": "8",
+      "title": "字符串转换整数 (atoi)",
+      "difficulty": "MEDIUM"
+    },
+    "subarray-sum-equals-k": {
+      "frontendId": "560",
+      "title": "和为 K 的子数组",
+      "difficulty": "MEDIUM"
+    },
+    "subsets": {
+      "frontendId": "78",
+      "title": "子集",
+      "difficulty": "MEDIUM"
+    },
+    "substring-with-concatenation-of-all-words": {
+      "frontendId": "30",
+      "title": "串联所有单词的子串",
+      "difficulty": "HARD"
+    },
+    "sum-root-to-leaf-numbers": {
+      "frontendId": "129",
+      "title": "求根节点到叶节点数字之和",
+      "difficulty": "MEDIUM"
+    },
+    "summary-ranges": {
+      "frontendId": "228",
+      "title": "汇总区间",
+      "difficulty": "EASY"
+    },
+    "surrounded-regions": {
+      "frontendId": "130",
+      "title": "被围绕的区域",
+      "difficulty": "MEDIUM"
+    },
+    "swap-nodes-in-pairs": {
+      "frontendId": "24",
+      "title": "两两交换链表中的节点",
+      "difficulty": "MEDIUM"
+    },
+    "symmetric-tree": {
+      "frontendId": "101",
+      "title": "对称二叉树",
+      "difficulty": "EASY"
+    },
+    "text-justification": {
+      "frontendId": "68",
+      "title": "文本左右对齐",
+      "difficulty": "HARD"
+    },
+    "ti-huan-kong-ge-lcof": {
+      "frontendId": "LCR 122",
+      "title": "路径加密",
+      "difficulty": "EASY"
+    },
+    "top-k-frequent-elements": {
+      "frontendId": "347",
+      "title": "前 K 个高频元素",
+      "difficulty": "MEDIUM"
+    },
+    "trapping-rain-water": {
+      "frontendId": "42",
+      "title": "接雨水",
+      "difficulty": "HARD"
+    },
+    "triangle": {
+      "frontendId": "120",
+      "title": "三角形最小路径和",
+      "difficulty": "MEDIUM"
+    },
+    "two-sum": {
+      "frontendId": "1",
+      "title": "两数之和",
+      "difficulty": "EASY"
+    },
+    "two-sum-ii-input-array-is-sorted": {
+      "frontendId": "167",
+      "title": "两数之和 II - 输入有序数组",
+      "difficulty": "MEDIUM"
+    },
+    "unique-paths": {
+      "frontendId": "62",
+      "title": "不同路径",
+      "difficulty": "MEDIUM"
+    },
+    "unique-paths-ii": {
+      "frontendId": "63",
+      "title": "不同路径 II",
+      "difficulty": "MEDIUM"
+    },
+    "valid-anagram": {
+      "frontendId": "242",
+      "title": "有效的字母异位词",
+      "difficulty": "EASY"
+    },
+    "valid-palindrome": {
+      "frontendId": "125",
+      "title": "验证回文串",
+      "difficulty": "EASY"
+    },
+    "valid-parentheses": {
+      "frontendId": "20",
+      "title": "有效的括号",
+      "difficulty": "EASY"
+    },
+    "valid-sudoku": {
+      "frontendId": "36",
+      "title": "有效的数独",
+      "difficulty": "MEDIUM"
+    },
+    "validate-binary-search-tree": {
+      "frontendId": "98",
+      "title": "验证二叉搜索树",
+      "difficulty": "MEDIUM"
+    },
+    "word-break": {
+      "frontendId": "139",
+      "title": "单词拆分",
+      "difficulty": "MEDIUM"
+    },
+    "word-ladder": {
+      "frontendId": "127",
+      "title": "单词接龙",
+      "difficulty": "HARD"
+    },
+    "word-pattern": {
+      "frontendId": "290",
+      "title": "单词规律",
+      "difficulty": "EASY"
+    },
+    "word-search": {
+      "frontendId": "79",
+      "title": "单词搜索",
+      "difficulty": "MEDIUM"
+    },
+    "word-search-ii": {
+      "frontendId": "212",
+      "title": "单词搜索 II",
+      "difficulty": "HARD"
+    },
+    "xu-lie-hua-er-cha-shu-lcof": {
+      "frontendId": "LCR 156",
+      "title": "序列化与反序列化二叉树",
+      "difficulty": "HARD"
+    },
+    "xuan-zhuan-shu-zu-de-zui-xiao-shu-zi-lcof": {
+      "frontendId": "LCR 128",
+      "title": "库存管理 I",
+      "difficulty": "EASY"
+    },
+    "yong-liang-ge-zhan-shi-xian-dui-lie-lcof": {
+      "frontendId": "LCR 125",
+      "title": "图书整理 II",
+      "difficulty": "EASY"
+    },
+    "yuan-quan-zhong-zui-hou-sheng-xia-de-shu-zi-lcof": {
+      "frontendId": "LCR 187",
+      "title": "破冰游戏",
+      "difficulty": "EASY"
+    },
+    "zai-pai-xu-shu-zu-zhong-cha-zhao-shu-zi-lcof": {
+      "frontendId": "LCR 172",
+      "title": "统计目标成绩的出现次数",
+      "difficulty": "EASY"
+    },
+    "zhan-de-ya-ru-dan-chu-xu-lie-lcof": {
+      "frontendId": "LCR 148",
+      "title": "验证图书取出顺序",
+      "difficulty": "MEDIUM"
+    },
+    "zheng-ze-biao-da-shi-pi-pei-lcof": {
+      "frontendId": "LCR 137",
+      "title": "模糊搜索验证",
+      "difficulty": "HARD"
+    },
+    "zhong-jian-er-cha-shu-lcof": {
+      "frontendId": "LCR 124",
+      "title": "推理二叉树",
+      "difficulty": "MEDIUM"
+    },
+    "zi-fu-chuan-de-pai-lie-lcof": {
+      "frontendId": "LCR 157",
+      "title": "套餐内商品的排列顺序",
+      "difficulty": "MEDIUM"
+    },
+    "zigzag-conversion": {
+      "frontendId": "6",
+      "title": "Z 字形变换",
+      "difficulty": "MEDIUM"
+    },
+    "zui-chang-bu-han-zhong-fu-zi-fu-de-zi-zi-fu-chuan-lcof": {
+      "frontendId": "LCR 167",
+      "title": "招式拆解 I",
+      "difficulty": "MEDIUM"
+    },
+    "zui-xiao-de-kge-shu-lcof": {
+      "frontendId": "LCR 159",
+      "title": "库存管理 III",
+      "difficulty": "EASY"
+    },
+    "zuo-xuan-zhuan-zi-fu-chuan-lcof": {
+      "frontendId": "LCR 182",
+      "title": "动态口令",
+      "difficulty": "EASY"
+    }
+  },
+  "lists": [
+    {
+      "id": "hot-100",
+      "name": "力扣 Hot 100",
+      "shortName": "Hot 100",
+      "description": "力扣官方热题 100（100 题内置题单）",
+      "sections": [
+        {
+          "id": "sec-1",
+          "name": "哈希",
+          "slugs": [
+            "two-sum",
+            "group-anagrams",
+            "longest-consecutive-sequence"
+          ]
+        },
+        {
+          "id": "sec-2",
+          "name": "双指针",
+          "slugs": [
+            "move-zeroes",
+            "container-with-most-water",
+            "3sum",
+            "trapping-rain-water"
+          ]
+        },
+        {
+          "id": "sec-3",
+          "name": "滑动窗口",
+          "slugs": [
+            "longest-substring-without-repeating-characters",
+            "find-all-anagrams-in-a-string"
+          ]
+        },
+        {
+          "id": "sec-4",
+          "name": "子串",
+          "slugs": [
+            "subarray-sum-equals-k",
+            "sliding-window-maximum",
+            "minimum-window-substring"
+          ]
+        },
+        {
+          "id": "sec-5",
+          "name": "普通数组",
+          "slugs": [
+            "maximum-subarray",
+            "merge-intervals",
+            "rotate-array",
+            "product-of-array-except-self",
+            "first-missing-positive"
+          ]
+        },
+        {
+          "id": "sec-6",
+          "name": "矩阵",
+          "slugs": [
+            "set-matrix-zeroes",
+            "spiral-matrix",
+            "rotate-image",
+            "search-a-2d-matrix-ii"
+          ]
+        },
+        {
+          "id": "sec-7",
+          "name": "链表",
+          "slugs": [
+            "intersection-of-two-linked-lists",
+            "reverse-linked-list",
+            "palindrome-linked-list",
+            "linked-list-cycle",
+            "linked-list-cycle-ii",
+            "merge-two-sorted-lists",
+            "add-two-numbers",
+            "remove-nth-node-from-end-of-list",
+            "swap-nodes-in-pairs",
+            "reverse-nodes-in-k-group",
+            "copy-list-with-random-pointer",
+            "sort-list",
+            "merge-k-sorted-lists",
+            "lru-cache"
+          ]
+        },
+        {
+          "id": "sec-8",
+          "name": "二叉树",
+          "slugs": [
+            "binary-tree-inorder-traversal",
+            "maximum-depth-of-binary-tree",
+            "invert-binary-tree",
+            "symmetric-tree",
+            "diameter-of-binary-tree",
+            "binary-tree-level-order-traversal",
+            "convert-sorted-array-to-binary-search-tree",
+            "validate-binary-search-tree",
+            "kth-smallest-element-in-a-bst",
+            "binary-tree-right-side-view",
+            "flatten-binary-tree-to-linked-list",
+            "construct-binary-tree-from-preorder-and-inorder-traversal",
+            "path-sum-iii",
+            "lowest-common-ancestor-of-a-binary-tree",
+            "binary-tree-maximum-path-sum"
+          ]
+        },
+        {
+          "id": "sec-9",
+          "name": "图论",
+          "slugs": [
+            "number-of-islands",
+            "rotting-oranges",
+            "course-schedule",
+            "implement-trie-prefix-tree"
+          ]
+        },
+        {
+          "id": "sec-10",
+          "name": "回溯",
+          "slugs": [
+            "permutations",
+            "subsets",
+            "letter-combinations-of-a-phone-number",
+            "combination-sum",
+            "generate-parentheses",
+            "word-search",
+            "palindrome-partitioning",
+            "n-queens"
+          ]
+        },
+        {
+          "id": "sec-11",
+          "name": "二分查找",
+          "slugs": [
+            "search-insert-position",
+            "search-a-2d-matrix",
+            "find-first-and-last-position-of-element-in-sorted-array",
+            "search-in-rotated-sorted-array",
+            "find-minimum-in-rotated-sorted-array",
+            "median-of-two-sorted-arrays"
+          ]
+        },
+        {
+          "id": "sec-12",
+          "name": "栈",
+          "slugs": [
+            "valid-parentheses",
+            "min-stack",
+            "decode-string",
+            "daily-temperatures",
+            "largest-rectangle-in-histogram"
+          ]
+        },
+        {
+          "id": "sec-13",
+          "name": "堆",
+          "slugs": [
+            "kth-largest-element-in-an-array",
+            "top-k-frequent-elements",
+            "find-median-from-data-stream"
+          ]
+        },
+        {
+          "id": "sec-14",
+          "name": "贪心算法",
+          "slugs": [
+            "best-time-to-buy-and-sell-stock",
+            "jump-game",
+            "jump-game-ii",
+            "partition-labels"
+          ]
+        },
+        {
+          "id": "sec-15",
+          "name": "动态规划",
+          "slugs": [
+            "climbing-stairs",
+            "pascals-triangle",
+            "house-robber",
+            "perfect-squares",
+            "coin-change",
+            "word-break",
+            "longest-increasing-subsequence",
+            "maximum-product-subarray",
+            "partition-equal-subset-sum",
+            "longest-valid-parentheses"
+          ]
+        },
+        {
+          "id": "sec-16",
+          "name": "多维动态规划",
+          "slugs": [
+            "unique-paths",
+            "minimum-path-sum",
+            "longest-palindromic-substring",
+            "longest-common-subsequence",
+            "edit-distance"
+          ]
+        },
+        {
+          "id": "sec-17",
+          "name": "技巧",
+          "slugs": [
+            "single-number",
+            "majority-element",
+            "sort-colors",
+            "next-permutation",
+            "find-the-duplicate-number"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "top-interview-150",
+      "name": "面试经典 150",
+      "shortName": "面试 150",
+      "description": "力扣官方「面试经典 150 题」内置题单",
+      "sections": [
+        {
+          "id": "sec-1",
+          "name": "数组 / 字符串",
+          "slugs": [
+            "merge-sorted-array",
+            "remove-element",
+            "remove-duplicates-from-sorted-array",
+            "remove-duplicates-from-sorted-array-ii",
+            "majority-element",
+            "rotate-array",
+            "best-time-to-buy-and-sell-stock",
+            "best-time-to-buy-and-sell-stock-ii",
+            "jump-game",
+            "jump-game-ii",
+            "h-index",
+            "insert-delete-getrandom-o1",
+            "product-of-array-except-self",
+            "gas-station",
+            "candy",
+            "trapping-rain-water",
+            "roman-to-integer",
+            "integer-to-roman",
+            "length-of-last-word",
+            "longest-common-prefix",
+            "reverse-words-in-a-string",
+            "zigzag-conversion",
+            "find-the-index-of-the-first-occurrence-in-a-string",
+            "text-justification"
+          ]
+        },
+        {
+          "id": "sec-2",
+          "name": "双指针",
+          "slugs": [
+            "valid-palindrome",
+            "is-subsequence",
+            "two-sum-ii-input-array-is-sorted",
+            "container-with-most-water",
+            "3sum"
+          ]
+        },
+        {
+          "id": "sec-3",
+          "name": "滑动窗口",
+          "slugs": [
+            "minimum-size-subarray-sum",
+            "longest-substring-without-repeating-characters",
+            "substring-with-concatenation-of-all-words",
+            "minimum-window-substring"
+          ]
+        },
+        {
+          "id": "sec-4",
+          "name": "矩阵",
+          "slugs": [
+            "valid-sudoku",
+            "spiral-matrix",
+            "rotate-image",
+            "set-matrix-zeroes",
+            "game-of-life"
+          ]
+        },
+        {
+          "id": "sec-5",
+          "name": "哈希表",
+          "slugs": [
+            "ransom-note",
+            "isomorphic-strings",
+            "word-pattern",
+            "valid-anagram",
+            "group-anagrams",
+            "two-sum",
+            "happy-number",
+            "contains-duplicate-ii",
+            "longest-consecutive-sequence"
+          ]
+        },
+        {
+          "id": "sec-6",
+          "name": "区间",
+          "slugs": [
+            "summary-ranges",
+            "merge-intervals",
+            "insert-interval",
+            "minimum-number-of-arrows-to-burst-balloons"
+          ]
+        },
+        {
+          "id": "sec-7",
+          "name": "栈",
+          "slugs": [
+            "valid-parentheses",
+            "simplify-path",
+            "min-stack",
+            "evaluate-reverse-polish-notation",
+            "basic-calculator"
+          ]
+        },
+        {
+          "id": "sec-8",
+          "name": "链表",
+          "slugs": [
+            "linked-list-cycle",
+            "add-two-numbers",
+            "merge-two-sorted-lists",
+            "copy-list-with-random-pointer",
+            "reverse-linked-list-ii",
+            "reverse-nodes-in-k-group",
+            "remove-nth-node-from-end-of-list",
+            "remove-duplicates-from-sorted-list-ii",
+            "rotate-list",
+            "partition-list",
+            "lru-cache"
+          ]
+        },
+        {
+          "id": "sec-9",
+          "name": "二叉树",
+          "slugs": [
+            "maximum-depth-of-binary-tree",
+            "same-tree",
+            "invert-binary-tree",
+            "symmetric-tree",
+            "construct-binary-tree-from-preorder-and-inorder-traversal",
+            "construct-binary-tree-from-inorder-and-postorder-traversal",
+            "populating-next-right-pointers-in-each-node-ii",
+            "flatten-binary-tree-to-linked-list",
+            "path-sum",
+            "sum-root-to-leaf-numbers",
+            "binary-tree-maximum-path-sum",
+            "binary-search-tree-iterator",
+            "count-complete-tree-nodes",
+            "lowest-common-ancestor-of-a-binary-tree"
+          ]
+        },
+        {
+          "id": "sec-10",
+          "name": "二叉树层次遍历",
+          "slugs": [
+            "binary-tree-right-side-view",
+            "average-of-levels-in-binary-tree",
+            "binary-tree-level-order-traversal",
+            "binary-tree-zigzag-level-order-traversal"
+          ]
+        },
+        {
+          "id": "sec-11",
+          "name": "二叉搜索树",
+          "slugs": [
+            "minimum-absolute-difference-in-bst",
+            "kth-smallest-element-in-a-bst",
+            "validate-binary-search-tree"
+          ]
+        },
+        {
+          "id": "sec-12",
+          "name": "图",
+          "slugs": [
+            "number-of-islands",
+            "surrounded-regions",
+            "clone-graph",
+            "evaluate-division",
+            "course-schedule",
+            "course-schedule-ii"
+          ]
+        },
+        {
+          "id": "sec-13",
+          "name": "图的广度优先搜索",
+          "slugs": [
+            "snakes-and-ladders",
+            "minimum-genetic-mutation",
+            "word-ladder"
+          ]
+        },
+        {
+          "id": "sec-14",
+          "name": "字典树",
+          "slugs": [
+            "implement-trie-prefix-tree",
+            "design-add-and-search-words-data-structure",
+            "word-search-ii"
+          ]
+        },
+        {
+          "id": "sec-15",
+          "name": "回溯",
+          "slugs": [
+            "letter-combinations-of-a-phone-number",
+            "combinations",
+            "permutations",
+            "combination-sum",
+            "n-queens-ii",
+            "generate-parentheses",
+            "word-search"
+          ]
+        },
+        {
+          "id": "sec-16",
+          "name": "分治",
+          "slugs": [
+            "convert-sorted-array-to-binary-search-tree",
+            "sort-list",
+            "construct-quad-tree",
+            "merge-k-sorted-lists"
+          ]
+        },
+        {
+          "id": "sec-17",
+          "name": "Kadane 算法",
+          "slugs": [
+            "maximum-subarray",
+            "maximum-sum-circular-subarray"
+          ]
+        },
+        {
+          "id": "sec-18",
+          "name": "二分查找",
+          "slugs": [
+            "search-insert-position",
+            "search-a-2d-matrix",
+            "find-peak-element",
+            "search-in-rotated-sorted-array",
+            "find-first-and-last-position-of-element-in-sorted-array",
+            "find-minimum-in-rotated-sorted-array",
+            "median-of-two-sorted-arrays"
+          ]
+        },
+        {
+          "id": "sec-19",
+          "name": "堆",
+          "slugs": [
+            "kth-largest-element-in-an-array",
+            "ipo",
+            "find-k-pairs-with-smallest-sums",
+            "find-median-from-data-stream"
+          ]
+        },
+        {
+          "id": "sec-20",
+          "name": "位运算",
+          "slugs": [
+            "add-binary",
+            "reverse-bits",
+            "number-of-1-bits",
+            "single-number",
+            "single-number-ii",
+            "bitwise-and-of-numbers-range"
+          ]
+        },
+        {
+          "id": "sec-21",
+          "name": "数学",
+          "slugs": [
+            "palindrome-number",
+            "plus-one",
+            "factorial-trailing-zeroes",
+            "sqrtx",
+            "powx-n",
+            "max-points-on-a-line"
+          ]
+        },
+        {
+          "id": "sec-22",
+          "name": "一维动态规划",
+          "slugs": [
+            "climbing-stairs",
+            "house-robber",
+            "word-break",
+            "coin-change",
+            "longest-increasing-subsequence"
+          ]
+        },
+        {
+          "id": "sec-23",
+          "name": "多维动态规划",
+          "slugs": [
+            "triangle",
+            "minimum-path-sum",
+            "unique-paths-ii",
+            "longest-palindromic-substring",
+            "interleaving-string",
+            "edit-distance",
+            "best-time-to-buy-and-sell-stock-iii",
+            "best-time-to-buy-and-sell-stock-iv",
+            "maximal-square"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "codetop-100",
+      "name": "CodeTop 高频 100",
+      "shortName": "CodeTop 100",
+      "description": "国内大厂后端高频 Top 100（按面试频次排序）",
+      "sections": [
+        {
+          "id": "top-1-25",
+          "name": "高频 Top 1–25",
+          "slugs": [
+            "reverse-linked-list",
+            "lru-cache",
+            "longest-substring-without-repeating-characters",
+            "kth-largest-element-in-an-array",
+            "reverse-nodes-in-k-group",
+            "3sum",
+            "maximum-subarray",
+            "sort-an-array",
+            "merge-two-sorted-lists",
+            "two-sum",
+            "binary-tree-level-order-traversal",
+            "longest-palindromic-substring",
+            "search-in-rotated-sorted-array",
+            "number-of-islands",
+            "best-time-to-buy-and-sell-stock",
+            "merge-sorted-array",
+            "valid-parentheses",
+            "trapping-rain-water",
+            "linked-list-cycle",
+            "binary-tree-zigzag-level-order-traversal",
+            "lowest-common-ancestor-of-a-binary-tree",
+            "binary-tree-maximum-path-sum",
+            "reverse-linked-list-ii",
+            "spiral-matrix",
+            "intersection-of-two-linked-lists"
+          ]
+        },
+        {
+          "id": "top-26-50",
+          "name": "高频 Top 26–50",
+          "slugs": [
+            "permutations",
+            "merge-k-sorted-lists",
+            "longest-increasing-subsequence",
+            "merge-intervals",
+            "edit-distance",
+            "remove-nth-node-from-end-of-list",
+            "reorder-list",
+            "add-strings",
+            "binary-tree-right-side-view",
+            "linked-list-cycle-ii",
+            "binary-tree-inorder-traversal",
+            "climbing-stairs",
+            "implement-queue-using-stacks",
+            "next-permutation",
+            "first-missing-positive",
+            "sqrtx",
+            "remove-duplicates-from-sorted-list-ii",
+            "add-two-numbers",
+            "sort-list",
+            "generate-parentheses",
+            "compare-version-numbers",
+            "restore-ip-addresses",
+            "minimum-window-substring",
+            "median-of-two-sorted-arrays",
+            "sum-root-to-leaf-numbers"
+          ]
+        },
+        {
+          "id": "top-51-75",
+          "name": "高频 Top 51–75",
+          "slugs": [
+            "construct-binary-tree-from-preorder-and-inorder-traversal",
+            "longest-common-subsequence",
+            "reverse-words-in-a-string",
+            "sliding-window-maximum",
+            "min-stack",
+            "binary-search",
+            "coin-change",
+            "house-robber",
+            "invert-binary-tree",
+            "rotate-image",
+            "search-a-2d-matrix-ii",
+            "combination-sum",
+            "minimum-path-sum",
+            "find-first-and-last-position-of-element-in-sorted-array",
+            "subsets",
+            "decode-string",
+            "symmetric-tree",
+            "maximum-depth-of-binary-tree",
+            "path-sum",
+            "path-sum-ii",
+            "find-peak-element",
+            "maximal-square",
+            "multiply-strings",
+            "best-time-to-buy-and-sell-stock-ii",
+            "majority-element"
+          ]
+        },
+        {
+          "id": "top-76-100",
+          "name": "高频 Top 76–100",
+          "slugs": [
+            "minimum-size-subarray-sum",
+            "palindrome-linked-list",
+            "longest-valid-parentheses",
+            "diameter-of-binary-tree",
+            "maximum-width-of-binary-tree",
+            "validate-binary-search-tree",
+            "longest-consecutive-sequence",
+            "word-break",
+            "largest-number",
+            "course-schedule",
+            "basic-calculator-ii",
+            "swap-nodes-in-pairs",
+            "implement-rand10-using-rand7",
+            "subarray-sum-equals-k",
+            "maximum-length-of-repeated-subarray",
+            "daily-temperatures",
+            "string-to-integer-atoi",
+            "check-completeness-of-a-binary-tree",
+            "balanced-binary-tree",
+            "copy-list-with-random-pointer",
+            "maximum-product-subarray",
+            "find-minimum-in-rotated-sorted-array",
+            "implement-trie-prefix-tree",
+            "move-zeroes",
+            "lfu-cache"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lcof-75",
+      "name": "剑指 Offer 75",
+      "shortName": "剑指 Offer",
+      "description": "力扣官方《剑指 Offer》第 2 版（LCR 120–194，75 题）",
+      "sections": [
+        {
+          "id": "sec-1",
+          "name": "字符串",
+          "slugs": [
+            "ti-huan-kong-ge-lcof",
+            "zuo-xuan-zhuan-zi-fu-chuan-lcof",
+            "biao-shi-shu-zhi-de-zi-fu-chuan-lcof",
+            "ba-zi-fu-chuan-zhuan-huan-cheng-zheng-shu-lcof"
+          ]
+        },
+        {
+          "id": "sec-2",
+          "name": "链表",
+          "slugs": [
+            "cong-wei-dao-tou-da-yin-lian-biao-lcof",
+            "fan-zhuan-lian-biao-lcof",
+            "fu-za-lian-biao-de-fu-zhi-lcof"
+          ]
+        },
+        {
+          "id": "sec-3",
+          "name": "双指针",
+          "slugs": [
+            "shan-chu-lian-biao-de-jie-dian-lcof",
+            "lian-biao-zhong-dao-shu-di-kge-jie-dian-lcof",
+            "he-bing-liang-ge-pai-xu-de-lian-biao-lcof",
+            "liang-ge-lian-biao-de-di-yi-ge-gong-gong-jie-dian-lcof",
+            "diao-zheng-shu-zu-shun-xu-shi-qi-shu-wei-yu-ou-shu-qian-mian-lcof",
+            "he-wei-sde-liang-ge-shu-zi-lcof",
+            "fan-zhuan-dan-ci-shun-xu-lcof"
+          ]
+        },
+        {
+          "id": "sec-4",
+          "name": "栈与队列",
+          "slugs": [
+            "yong-liang-ge-zhan-shi-xian-dui-lie-lcof",
+            "bao-han-minhan-shu-de-zhan-lcof",
+            "hua-dong-chuang-kou-de-zui-da-zhi-lcof",
+            "dui-lie-de-zui-da-zhi-lcof"
+          ]
+        },
+        {
+          "id": "sec-5",
+          "name": "模拟",
+          "slugs": [
+            "shun-shi-zhen-da-yin-ju-zhen-lcof",
+            "zhan-de-ya-ru-dan-chu-xu-lie-lcof"
+          ]
+        },
+        {
+          "id": "sec-6",
+          "name": "查找算法",
+          "slugs": [
+            "shu-zu-zhong-zhong-fu-de-shu-zi-lcof",
+            "zai-pai-xu-shu-zu-zhong-cha-zhao-shu-zi-lcof",
+            "que-shi-de-shu-zi-lcof",
+            "er-wei-shu-zu-zhong-de-cha-zhao-lcof",
+            "xuan-zhuan-shu-zu-de-zui-xiao-shu-zi-lcof",
+            "di-yi-ge-zhi-chu-xian-yi-ci-de-zi-fu-lcof"
+          ]
+        },
+        {
+          "id": "sec-7",
+          "name": "搜索与回溯算法",
+          "slugs": [
+            "cong-shang-dao-xia-da-yin-er-cha-shu-lcof",
+            "cong-shang-dao-xia-da-yin-er-cha-shu-ii-lcof",
+            "cong-shang-dao-xia-da-yin-er-cha-shu-iii-lcof",
+            "shu-de-zi-jie-gou-lcof",
+            "er-cha-shu-de-jing-xiang-lcof",
+            "dui-cheng-de-er-cha-shu-lcof",
+            "ju-zhen-zhong-de-lu-jing-lcof",
+            "ji-qi-ren-de-yun-dong-fan-wei-lcof",
+            "er-cha-shu-zhong-he-wei-mou-yi-zhi-de-lu-jing-lcof",
+            "er-cha-sou-suo-shu-yu-shuang-xiang-lian-biao-lcof",
+            "er-cha-sou-suo-shu-de-di-kda-jie-dian-lcof",
+            "er-cha-shu-de-shen-du-lcof",
+            "ping-heng-er-cha-shu-lcof",
+            "qiu-12n-lcof",
+            "er-cha-sou-suo-shu-de-zui-jin-gong-gong-zu-xian-lcof",
+            "er-cha-shu-de-zui-jin-gong-gong-zu-xian-lcof",
+            "xu-lie-hua-er-cha-shu-lcof",
+            "zi-fu-chuan-de-pai-lie-lcof"
+          ]
+        },
+        {
+          "id": "sec-8",
+          "name": "分治算法",
+          "slugs": [
+            "zhong-jian-er-cha-shu-lcof",
+            "shu-zhi-de-zheng-shu-ci-fang-lcof",
+            "er-cha-sou-suo-shu-de-hou-xu-bian-li-xu-lie-lcof",
+            "da-yin-cong-1dao-zui-da-de-nwei-shu-lcof",
+            "shu-zu-zhong-de-ni-xu-dui-lcof"
+          ]
+        },
+        {
+          "id": "sec-9",
+          "name": "排序",
+          "slugs": [
+            "ba-shu-zu-pai-cheng-zui-xiao-de-shu-lcof",
+            "bu-ke-pai-zhong-de-shun-zi-lcof",
+            "zui-xiao-de-kge-shu-lcof",
+            "shu-ju-liu-zhong-de-zhong-wei-shu-lcof"
+          ]
+        },
+        {
+          "id": "sec-10",
+          "name": "动态规划",
+          "slugs": [
+            "fei-bo-na-qi-shu-lie-lcof",
+            "qing-wa-tiao-tai-jie-wen-ti-lcof",
+            "gu-piao-de-zui-da-li-run-lcof",
+            "lian-xu-zi-shu-zu-de-zui-da-he-lcof",
+            "li-wu-de-zui-da-jie-zhi-lcof",
+            "ba-shu-zi-fan-yi-cheng-zi-fu-chuan-lcof",
+            "zui-chang-bu-han-zhong-fu-zi-fu-de-zi-zi-fu-chuan-lcof",
+            "zheng-ze-biao-da-shi-pi-pei-lcof",
+            "chou-shu-lcof",
+            "nge-tou-zi-de-dian-shu-lcof"
+          ]
+        },
+        {
+          "id": "sec-11",
+          "name": "位运算",
+          "slugs": [
+            "er-jin-zhi-zhong-1de-ge-shu-lcof",
+            "bu-yong-jia-jian-cheng-chu-zuo-jia-fa-lcof",
+            "shu-zu-zhong-shu-zi-chu-xian-de-ci-shu-lcof",
+            "shu-zu-zhong-shu-zi-chu-xian-de-ci-shu-ii-lcof"
+          ]
+        },
+        {
+          "id": "sec-12",
+          "name": "数学",
+          "slugs": [
+            "shu-zu-zhong-chu-xian-ci-shu-chao-guo-yi-ban-de-shu-zi-lcof",
+            "gou-jian-cheng-ji-shu-zu-lcof",
+            "jian-sheng-zi-lcof",
+            "jian-sheng-zi-ii-lcof",
+            "he-wei-sde-lian-xu-zheng-shu-xu-lie-lcof",
+            "yuan-quan-zhong-zui-hou-sheng-xia-de-shu-zi-lcof",
+            "1nzheng-shu-zhong-1chu-xian-de-ci-shu-lcof",
+            "shu-zi-xu-lie-zhong-mou-yi-wei-de-shu-zi-lcof"
+          ]
+        }
+      ]
+    }
+  ]
+}

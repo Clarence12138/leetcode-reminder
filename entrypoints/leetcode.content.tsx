@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import type { ContentScriptContext } from 'wxt/utils/content-script-context';
 import { createShadowRootUi } from 'wxt/utils/content-script-ui/shadow-root';
+import { isBuiltinProblemListId, type BuiltinProblemListId } from '../src/domain/problem-list-ids';
 import { ContentNotice } from '../src/leetcode/ContentNotice';
 import { LeetCodeCnClient } from '../src/leetcode/api-client';
 import { readCookieValue } from '../src/leetcode/cookies';
@@ -13,11 +14,13 @@ import {
 import { coverEditorCode } from '../src/leetcode/editor-cover';
 import { getNavigationApi, watchCommittedLocation } from '../src/leetcode/location-watcher';
 import {
+  capturePracticeListIntent,
   captureReviewResetIntent,
   clearReviewResetIntent,
   extractProblemSlug,
   extractSubmissionRoute,
   hasReviewResetIntent,
+  readPracticeListIntent,
 } from '../src/leetcode/url';
 import { isSubmitShortcut } from '../src/leetcode/shortcut';
 import { sendExtensionRequest } from '../src/shared/messaging';
@@ -34,12 +37,14 @@ export default defineContentScript({
   cssInjectionMode: 'ui',
   async main(ctx) {
     captureReviewResetIntent(window.location.href, sessionStorage, history);
+    capturePracticeListIntent(window.location.href, sessionStorage, history);
     const controller = new ContentController();
     const detector = createDetector(controller);
     controller.setRetryHandler(() => detector.retryLast());
 
     const initialUrl = new URL(window.location.href);
     let currentSlug = extractProblemSlug(initialUrl);
+    controller.setPracticeListId(resolvePracticeListId(currentSlug));
     const cancelReset = startPageLoadCodeReset(ctx, controller, currentSlug);
 
     ctx.addEventListener(document, 'click', (event) => handleSubmitClick(event, detector), { capture: true });
@@ -50,11 +55,13 @@ export default defineContentScript({
       navigation: getNavigationApi(),
       setInterval: (handler, ms) => ctx.setInterval(handler, ms),
     }, (newUrl) => {
+      capturePracticeListIntent(newUrl.href, sessionStorage, history);
       const nextSlug = extractProblemSlug(newUrl);
       if (nextSlug !== currentSlug) {
         currentSlug = nextSlug;
         cancelReset();
         controller.dismissError();
+        controller.setPracticeListId(resolvePracticeListId(nextSlug));
       }
       detector.updateRoute(toDetectorRoute(newUrl));
     });
@@ -105,6 +112,11 @@ function createDetector(controller: ContentController): SubmissionDetector {
       });
     },
   });
+}
+
+function resolvePracticeListId(slug: string | null): BuiltinProblemListId | null {
+  const raw = readPracticeListIntent(slug, sessionStorage);
+  return isBuiltinProblemListId(raw) ? raw : null;
 }
 
 function toDetectorRoute(location: Pick<Location, 'pathname'>): DetectorRoute {

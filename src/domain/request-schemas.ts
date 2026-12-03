@@ -51,7 +51,13 @@ const unrateRequestSchema = z
 const reviewNextRequestSchema = z
   .object({
     type: z.literal('review.next'),
-    payload: z.object({ excludeProblemId: z.string().min(1).optional() }).strict().optional(),
+    payload: z
+      .object({
+        excludeProblemId: z.string().min(1).optional(),
+        listId: builtinProblemListIdSchema.optional(),
+      })
+      .strict()
+      .optional(),
   })
   .strict();
 

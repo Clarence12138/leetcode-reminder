@@ -41,7 +41,9 @@ export function CardHead({ title, subtitle, icon = 'check', tone = 'good', onClo
   );
 }
 
-export function ProblemName({ problem }: { readonly problem: NoticeProblem }) {
+export function ProblemName({ problem }: {
+  readonly problem: Pick<NoticeProblem, 'frontendId' | 'title' | 'difficulty'>;
+}) {
   return (
     <>
       <span className="xsj-name">{problem.frontendId}. {problem.title}</span>

@@ -125,6 +125,7 @@ export function createDefaultSettings(timezone = systemTimezone()): Settings {
     defaultRequestRetention: FSRS_REQUEST_RETENTION,
     reviewGroups: [],
     autoGroupRules: [],
+    activePracticeListId: null,
   };
 }
 

@@ -154,7 +154,49 @@ describe('下一题 review.next', () => {
   it('没有到期题时返回空', async () => {
     const env = createEnvironment(() => START);
     await expect(env.handle({ type: 'review.next', payload: {} }))
-      .resolves.toEqual({ ok: true, data: { problem: null, url: null, remainingToday: 0 } });
+      .resolves.toEqual({
+        ok: true,
+        data: { problem: null, url: null, remainingToday: 0, practice: null, sourceListId: null },
+      });
+  });
+
+  it('传入题单来源或设置主刷题单时返回下一道未刷题', async () => {
+    const env = createEnvironment(() => START);
+    await env.settings.update({ activePracticeListId: 'lcof-75' });
+    await rateNew(env.store, '10', meta('ti-huan-kong-ge-lcof', 'LCR 122'), START, 'GOOD');
+
+    const fromActive = await env.handle({ type: 'review.next', payload: {} });
+    expect(fromActive).toMatchObject({
+      ok: true,
+      data: {
+        problem: null,
+        sourceListId: null,
+        practice: {
+          listId: 'lcof-75',
+          practicedCount: 1,
+          remainingCount: 74,
+          totalCount: 75,
+          problem: { slug: 'zuo-xuan-zhuan-zi-fu-chuan-lcof', frontendId: 'LCR 182' },
+          url: 'https://leetcode.cn/problems/zuo-xuan-zhuan-zi-fu-chuan-lcof/?xiaoshuaji_list=lcof-75',
+        },
+      },
+    });
+
+    const fromSource = await env.handle({
+      type: 'review.next',
+      payload: { excludeProblemId: 'leetcode-cn:two-sum', listId: 'hot-100' },
+    });
+    expect(fromSource).toMatchObject({
+      ok: true,
+      data: {
+        sourceListId: 'hot-100',
+        practice: {
+          listId: 'hot-100',
+          problem: { slug: 'group-anagrams', frontendId: '49' },
+          url: 'https://leetcode.cn/problems/group-anagrams/?xiaoshuaji_list=hot-100',
+        },
+      },
+    });
   });
 
   it('拒绝多余字段', async () => {

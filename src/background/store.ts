@@ -41,6 +41,7 @@ import {
   applySubmissionRating,
   queryNextReview,
   queryReviewContext,
+  type NextReviewQueryOptions,
   type RatingResult,
 } from './store-reviews';
 
@@ -75,7 +76,7 @@ export interface ReviewStore {
   rateSubmission(submissionId: string, rating: MasteryRating): Promise<RatingResult>;
   /** 撤销评分：恢复为待评估并重算排期。 */
   clearRating(submissionId: string, expectedRating?: MasteryRating): Promise<RatingResult>;
-  nextReview(settings: Settings, excludeProblemId?: string): Promise<NextReview>;
+  nextReview(settings: Settings, options?: NextReviewQueryOptions): Promise<NextReview>;
   reviewContext(problemId: string): Promise<ReviewContext>;
   discardSubmission(submissionId: string): Promise<{ readonly problemDeleted: boolean }>;
   preview(problemId: string, submissionId: string): Promise<ReviewPreview>;
@@ -162,8 +163,8 @@ export class DexieReviewStore implements ReviewStore {
     return applySubmissionRating(this.mutationContext(), change, settings);
   }
 
-  nextReview(settings: Settings, excludeProblemId?: string): Promise<NextReview> {
-    return queryNextReview(this.mutationContext(), settings, excludeProblemId);
+  nextReview(settings: Settings, options?: NextReviewQueryOptions): Promise<NextReview> {
+    return queryNextReview(this.mutationContext(), settings, options);
   }
 
   async reviewContext(problemId: string): Promise<ReviewContext> {

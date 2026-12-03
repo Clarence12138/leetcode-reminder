@@ -1,0 +1,86 @@
+/* 预设题单页：题单切换卡、主行动卡、可折叠章节列表。颜色全部走 CSS 变量。 */
+.lists-view { display: grid; gap: 16px; align-content: start; }
+
+/* 顶部四张题单切换卡 */
+.lswitch { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.lswitch-card { display: grid; gap: 8px; padding: 14px 16px; text-align: left; cursor: pointer; font: inherit; color: var(--ink); transition: border-color .15s, background-color .15s, transform .1s var(--ease); }
+.lswitch-card:hover { border-color: var(--line-strong); background: var(--surface-2); }
+.lswitch-card:active { transform: scale(.99); }
+.lswitch-card:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.lswitch-card.is-selected { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 6%, var(--surface)); }
+.lswitch-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 22px; }
+.lswitch-top b { font-size: 14px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lswitch-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 12px; }
+.lswitch-meta strong { color: var(--ink); font-weight: 650; }
+.lswitch-meta em { font-style: normal; }
+
+/* 当前题单主卡片 */
+.lhero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding: 18px 20px; }
+.lhero-main { display: grid; flex: 1 1 320px; gap: 6px; min-width: 0; }
+.lhero-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lhero-title h2 { margin: 0; font-size: 18px; font-weight: 650; }
+.lhero-desc { margin: 0; color: var(--muted); font-size: 13px; }
+.lhero-stats { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 2px; color: var(--muted); font-size: 13px; }
+.lhero-stats b { color: var(--ink); font-weight: 650; }
+.lhero-stats .is-due b { color: var(--warn); }
+.lhero-meter { margin-top: 4px; max-width: 440px; }
+.lhero-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lhero-go { max-width: 340px; }
+.lhero-go span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lhero-done { display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; height: 34px; border-radius: var(--r-md); color: var(--success); background: color-mix(in srgb, var(--success) 10%, var(--surface)); font-size: 13px; font-weight: 600; }
+
+/* 筛选条复用 problems.css 的基础样式，这里补间距 */
+.lfilters { margin-bottom: 0; }
+
+/* 章节折叠列表 */
+.lsections { display: grid; gap: 10px; }
+.lsec { overflow: hidden; }
+.lsec-head { display: flex; width: 100%; align-items: center; gap: 10px; padding: 12px 16px; border: 0; background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: background-color .12s; }
+.lsec-head:hover { background: var(--surface-2); }
+.lsec-head:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.lsec-chev { flex: 0 0 auto; color: var(--muted); transition: transform .16s var(--ease); }
+.lsec-chev.is-open { transform: rotate(90deg); }
+.lsec-name { font-size: 14px; font-weight: 650; }
+.lsec-spacer { flex: 1; }
+.lsec-count { color: var(--muted); font-size: 12px; }
+.lsec-meter { width: 72px; flex: 0 0 auto; }
+
+.lsec-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-2); }
+.lrow { display: grid; grid-template-columns: 20px minmax(0, 1fr) 56px 96px 76px; align-items: center; gap: 10px; min-height: 46px; padding: 6px 16px; border-top: 1px solid var(--line-2); transition: background-color .1s; }
+.lrow:first-child { border-top: 0; }
+.lrow:hover { background: var(--surface-2); }
+.lrow.is-paused { opacity: .62; }
+
+.lrow-link { display: inline-flex; align-items: center; gap: 5px; min-width: 0; color: var(--ink); font-size: 13px; text-decoration: none; }
+.lrow-link:hover b { color: var(--brand-text); }
+.lrow-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.lrow-no { flex: 0 0 auto; color: var(--muted); font-size: 12px; }
+.lrow-link b { overflow: hidden; font-weight: 550; text-overflow: ellipsis; white-space: nowrap; }
+.lrow-ext { flex: 0 0 auto; color: var(--muted); opacity: 0; transition: opacity .12s; }
+.lrow:hover .lrow-ext, .lrow-link:focus-visible .lrow-ext { opacity: 1; }
+
+.lrow-due { font-size: 12px; text-align: right; white-space: nowrap; color: var(--muted); }
+.lrow-due.tone-due { color: var(--warn); font-weight: 600; }
+.lrow-due.tone-pending { color: var(--brand-text); font-weight: 550; }
+.lrow-due.tone-done { color: var(--ink-2); }
+.lrow-act { justify-self: end; height: 28px; padding: 0 10px; font-size: 12px; }
+
+/* 状态点 */
+.ldot { display: grid; width: 18px; height: 18px; place-items: center; border-radius: 50%; }
+.ldot.is-todo { border: 1.5px solid var(--line-strong); }
+.ldot.is-done { color: var(--on-success); background: var(--success); }
+.ldot.is-due { border: 2px solid var(--warn); background: color-mix(in srgb, var(--warn) 18%, var(--surface)); }
+.ldot.is-pending { border: 2px solid var(--brand); background: color-mix(in srgb, var(--brand) 18%, var(--surface)); }
+.ldot.is-paused { color: var(--muted); background: var(--surface-3); }
+
+@media (max-width: 980px) {
+  .lswitch { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 680px) {
+  .lswitch { grid-template-columns: minmax(0, 1fr); }
+  .lsec-meter { display: none; }
+  .lrow { grid-template-columns: 20px minmax(0, 1fr) auto 68px; gap: 8px; padding: 8px 12px; }
+  .lrow-due { display: none; }
+  .lhero-go { max-width: 100%; }
+}

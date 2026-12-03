@@ -1,8 +1,12 @@
 import { buildReviewHistory, computeRetrievability } from '../domain/mastery';
+import { pickNextPracticeProblem } from '../domain/practice-plan';
+import type { BuiltinProblemListId } from '../domain/problem-lists';
 import { isProblemPaused, pickNextDueProblem, resolveRequestRetention } from '../domain/queue-policy';
 import type {
   MasteryRating,
+  NextPractice,
   NextReview,
+  ProblemRecord,
   ReviewContext,
   Settings,
   SubmissionReview,
@@ -59,28 +63,64 @@ function assertCanClear(stored: SubmissionReview, expectedRating: MasteryRating 
   }
 }
 
-/** 今日队列里的下一题；开启“复习时还原代码”时链接带上还原标记。 */
+export interface NextReviewQueryOptions {
+  readonly excludeProblemId?: string | undefined;
+  readonly listId?: BuiltinProblemListId | undefined;
+}
+
+/** 今日队列里的下一题，并附带题单刷题的下一道未刷题。 */
 export async function queryNextReview(
   ctx: Pick<RatingContext, 'db' | 'now'>,
   settings: Settings,
-  excludeProblemId?: string,
+  options: NextReviewQueryOptions = {},
 ): Promise<NextReview> {
   const now = ctx.now();
   const { db } = ctx;
-  const [dueProblems, reviews] = await db.transaction('r', db.problems, db.submissions, () => Promise.all([
-    db.problems.where('nextReviewAt').belowOrEqual(now).toArray(),
+  const [allProblems, reviews] = await db.transaction('r', db.problems, db.submissions, () => Promise.all([
+    db.problems.toArray(),
     db.submissions.toArray(),
   ]));
+  const dueProblems = allProblems.filter(
+    (problem) => !isProblemPaused(problem) && problem.nextReviewAt !== null && problem.nextReviewAt <= now,
+  );
   const picked = pickNextDueProblem({
-    dueProblems: dueProblems.filter((problem) => !isProblemPaused(problem)),
+    dueProblems,
     reviews,
     settings,
     now,
-    excludeProblemId,
+    excludeProblemId: options.excludeProblemId,
   });
   const problem = picked.problem;
   const url = problem ? (settings.resetCodeOnReview ? withReviewResetIntent(problem.url) : problem.url) : null;
-  return { problem, url, remainingToday: picked.remainingToday };
+  const sourceListId = options.listId ?? null;
+  const practice = resolveNextPractice({ allProblems, settings, options, now });
+  return { problem, url, remainingToday: picked.remainingToday, practice, sourceListId };
+}
+
+function resolveNextPractice(input: {
+  readonly allProblems: readonly ProblemRecord[];
+  readonly settings: Settings;
+  readonly options: NextReviewQueryOptions;
+  readonly now: number;
+}): NextPractice | null {
+  const { allProblems, settings, options, now } = input;
+  const targetListId = options.listId ?? settings.activePracticeListId ?? null;
+  if (!targetListId) return null;
+  const excludeSlug = resolveExcludeSlug(allProblems, options.excludeProblemId);
+  return pickNextPracticeProblem(targetListId, allProblems, {
+    now,
+    ...(excludeSlug ? { excludeSlug } : {}),
+  });
+}
+
+function resolveExcludeSlug(
+  allProblems: readonly ProblemRecord[],
+  excludeProblemId: string | undefined,
+): string | undefined {
+  if (!excludeProblemId) return undefined;
+  const matched = allProblems.find((problem) => problem.problemId === excludeProblemId);
+  if (matched) return matched.slug;
+  return excludeProblemId.startsWith('leetcode-cn:') ? excludeProblemId.slice('leetcode-cn:'.length) : undefined;
 }
 
 /** 一道题的已评分轨迹与当前记忆概率；题目不存在时返回空。 */

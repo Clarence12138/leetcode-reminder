@@ -32,6 +32,10 @@ export const REVIEW_RESET_VALUE = 'review';
 export const REVIEW_RESET_STORAGE_PREFIX = 'xiaoshuaji:reset:';
 export const REVIEW_RESET_TTL_MS = 60_000;
 
+export const PRACTICE_LIST_PARAM = 'xiaoshuaji_list';
+export const PRACTICE_LIST_STORAGE_PREFIX = 'xiaoshuaji:list:';
+export const PRACTICE_LIST_TTL_MS = 6 * 60 * 60 * 1_000;
+
 export interface ReviewResetStorage {
   getItem(key: string): string | null;
   setItem(key: string, value: string): void;
@@ -41,6 +45,12 @@ export interface ReviewResetStorage {
 export function withReviewResetIntent(url: string): string {
   const parsed = new URL(url);
   parsed.searchParams.set(REVIEW_RESET_PARAM, REVIEW_RESET_VALUE);
+  return parsed.toString();
+}
+
+export function withPracticeListIntent(url: string, listId: string): string {
+  const parsed = new URL(url);
+  parsed.searchParams.set(PRACTICE_LIST_PARAM, listId);
   return parsed.toString();
 }
 
@@ -57,6 +67,56 @@ export function captureReviewResetIntent(
   url.searchParams.delete(REVIEW_RESET_PARAM);
   history.replaceState(history.state, '', `${url.pathname}${url.search}${url.hash}`);
   return true;
+}
+
+export function capturePracticeListIntent(
+  href: string,
+  storage: Pick<ReviewResetStorage, 'setItem'>,
+  history: Pick<History, 'replaceState' | 'state'>,
+): string | null {
+  const url = new URL(href, 'https://leetcode.cn');
+  const listId = url.searchParams.get(PRACTICE_LIST_PARAM)?.trim();
+  if (!listId) return null;
+  const slug = extractProblemSlug(url);
+  if (!slug) return null;
+  const payload = JSON.stringify({ listId, createdAt: Date.now() });
+  storage.setItem(`${PRACTICE_LIST_STORAGE_PREFIX}${slug}`, payload);
+  url.searchParams.delete(PRACTICE_LIST_PARAM);
+  history.replaceState(history.state, '', `${url.pathname}${url.search}${url.hash}`);
+  return listId;
+}
+
+export function readPracticeListIntent(
+  slug: string | null,
+  storage: Pick<ReviewResetStorage, 'getItem' | 'removeItem'>,
+  now = Date.now(),
+): string | null {
+  if (!slug) return null;
+  const key = `${PRACTICE_LIST_STORAGE_PREFIX}${slug}`;
+  const raw = storage.getItem(key);
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw) as { readonly listId?: unknown; readonly createdAt?: unknown };
+    if (typeof parsed.listId !== 'string' || typeof parsed.createdAt !== 'number') {
+      storage.removeItem(key);
+      return null;
+    }
+    if (!Number.isFinite(parsed.createdAt) || now - parsed.createdAt > PRACTICE_LIST_TTL_MS) {
+      storage.removeItem(key);
+      return null;
+    }
+    return parsed.listId;
+  } catch {
+    storage.removeItem(key);
+    return null;
+  }
+}
+
+export function clearPracticeListIntent(
+  slug: string,
+  storage: Pick<ReviewResetStorage, 'removeItem'>,
+): void {
+  storage.removeItem(`${PRACTICE_LIST_STORAGE_PREFIX}${slug}`);
 }
 
 export function hasReviewResetIntent(

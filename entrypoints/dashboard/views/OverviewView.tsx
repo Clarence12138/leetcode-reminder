@@ -1,4 +1,5 @@
 import { useEffect, useMemo } from 'react';
+import { computeListProgress, practiceProblemUrl, type ProblemListProgress } from '../../../src/domain/practice-plan';
 import type { DailySummary, ProblemRecord, Settings } from '../../../src/domain/types';
 import { Button, buttonClassName } from '../../../src/ui/components';
 import { Icon } from '../../../src/ui/Icon';
@@ -10,6 +11,7 @@ import { MasteryCard } from './overview/MasteryCard';
 import { OnboardingCard } from './overview/Onboarding';
 import { buildOverviewModel, problemLabel, reviewUrl, type OverviewModel } from './overview/overview-model';
 import { PendingCard } from './overview/PendingCard';
+import { PracticeCard } from './overview/PracticeCard';
 import { QueueCard } from './overview/QueueCard';
 import { StatTiles } from './overview/StatTiles';
 import './overview/overview.css';
@@ -25,12 +27,16 @@ export interface OverviewViewProps {
 
 export function OverviewView({ onNavigate, refresh, scrollToQueue = false, settings, summary }: OverviewViewProps): React.ReactElement {
   const model = useMemo(() => buildOverviewModel(summary, settings), [summary, settings]);
+  const practice = useMemo(
+    () => (settings.activePracticeListId ? computeListProgress(settings.activePracticeListId, summary.problems, { now: model.now }) : null),
+    [settings.activePracticeListId, summary.problems, model.now],
+  );
   useScrollTo('today-queue', scrollToQueue);
   const hasPending = summary.pendingReviews.length > 0;
 
   return (
     <div className="view-content overview">
-      <Hello model={model} onNavigate={onNavigate} settings={settings} />
+      <Hello model={model} onNavigate={onNavigate} practice={practice} settings={settings} />
       <IssueNotice count={model.unreadIssues} onNavigate={onNavigate} />
       {model.cold && (
         <OnboardingCard hasPending={hasPending} onGoImport={() => onNavigate('settings')} onGoPending={() => scrollToId('pending-reviews')} state={model.onboarding} />
@@ -40,28 +46,43 @@ export function OverviewView({ onNavigate, refresh, scrollToQueue = false, setti
         <HeatmapCard cold={model.cold} now={model.now} reviews={summary.recentReviews} timezone={model.timezone} />
         <ForecastCard cold={model.cold} forecast={model.forecast} limit={settings.dailyReviewLimit} />
       </div>
-      <MainRow model={model} refresh={refresh} settings={settings} summary={summary} />
+      <MainRow model={model} onNavigate={onNavigate} practice={practice} refresh={refresh} settings={settings} summary={summary} />
     </div>
   );
 }
 
-function MainRow({ model, refresh, settings, summary }: {
+function MainRow({ model, onNavigate, practice, refresh, settings, summary }: {
   readonly model: OverviewModel;
+  readonly onNavigate: (route: RouteKey) => void;
+  readonly practice: ProblemListProgress | null;
   readonly refresh: () => Promise<void>;
   readonly settings: Settings;
   readonly summary: DailySummary;
 }): React.ReactElement | null {
-  const { cold } = model;
-  const showQueue = !cold || summary.dueProblems.length > 0;
-  const showPending = !cold || summary.pendingReviews.length > 0;
-  if (!showQueue && !showPending) return null;
+  const showQueue = !model.cold || summary.dueProblems.length > 0;
+  const showPending = !model.cold || summary.pendingReviews.length > 0;
+  if (!showQueue && !showPending && !practice) return null;
   return (
     <div className={showQueue ? 'ov-row ov-row-main' : 'ov-row ov-row-single'}>
       {showQueue && <QueueCard model={model} refresh={refresh} settings={settings} />}
-      <div className="ov-stack">
-        {showPending && <PendingCard problemMap={model.problemMap} refresh={refresh} reviews={summary.pendingReviews} />}
-        {!cold && <MasteryCard mastery={model.mastery} />}
-      </div>
+      <SideStack model={model} onNavigate={onNavigate} practice={practice} refresh={refresh} showPending={showPending} summary={summary} />
+    </div>
+  );
+}
+
+function SideStack({ model, onNavigate, practice, refresh, showPending, summary }: {
+  readonly model: OverviewModel;
+  readonly onNavigate: (route: RouteKey) => void;
+  readonly practice: ProblemListProgress | null;
+  readonly refresh: () => Promise<void>;
+  readonly showPending: boolean;
+  readonly summary: DailySummary;
+}): React.ReactElement {
+  return (
+    <div className="ov-stack">
+      {showPending && <PendingCard problemMap={model.problemMap} refresh={refresh} reviews={summary.pendingReviews} />}
+      {practice && <PracticeCard onNavigate={onNavigate} progress={practice} />}
+      {!model.cold && <MasteryCard mastery={model.mastery} />}
     </div>
   );
 }
@@ -87,9 +108,10 @@ function IssueNotice({ count, onNavigate }: { readonly count: number; readonly o
   );
 }
 
-function Hello({ model, onNavigate, settings }: {
+function Hello({ model, onNavigate, practice, settings }: {
   readonly model: OverviewModel;
   readonly onNavigate: (route: RouteKey) => void;
+  readonly practice: ProblemListProgress | null;
   readonly settings: Settings;
 }): React.ReactElement {
   const { cold, onboarding, progress } = model;
@@ -103,20 +125,34 @@ function Hello({ model, onNavigate, settings }: {
   return (
     <div className="hello">
       <div><p>{line}</p><h1>{heading}</h1></div>
-      <div className="hello-act"><StartAction model={model} onNavigate={onNavigate} settings={settings} /></div>
+      <div className="hello-act"><StartAction model={model} onNavigate={onNavigate} practice={practice} settings={settings} /></div>
     </div>
   );
 }
 
-function StartAction({ model, onNavigate, settings }: {
+function StartAction({ model, onNavigate, practice, settings }: {
   readonly model: OverviewModel;
   readonly onNavigate: (route: RouteKey) => void;
+  readonly practice: ProblemListProgress | null;
   readonly settings: Settings;
 }): React.ReactElement | null {
   if (model.next) return <ReviewLink problem={model.next} settings={settings} tone="primary" verb="开始复习" />;
   const extra = model.backlogProblems[0];
   if (extra) return <ReviewLink problem={extra} settings={settings} tone="secondary" verb="再刷一道积压题" />;
   if (model.cold) return null;
+  if (practice?.nextTodo) {
+    const next = practice.nextTodo;
+    return (
+      <a
+        className={buttonClassName({ size: 'lg', tone: 'primary' })}
+        href={practiceProblemUrl(next, practice.list.id)}
+        rel="noreferrer"
+        target="_blank"
+      >
+        <Icon name="play" size={15} />继续刷 {practice.list.shortName} · {next.frontendId}. {next.title}
+      </a>
+    );
+  }
   return <Button icon="book" onClick={() => onNavigate('problems')} size="lg">去题库看看</Button>;
 }
 

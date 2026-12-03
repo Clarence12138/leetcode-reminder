@@ -65,6 +65,7 @@ export const settings: Settings = {
   defaultRequestRetention: 0.9,
   reviewGroups: [],
   autoGroupRules: [],
+  activePracticeListId: null,
 };
 
 export function withIssues(issues: readonly DetectionIssue[]): DailySummary {

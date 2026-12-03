@@ -1,3 +1,4 @@
+import { computeListProgress, type ProblemListProgress } from '../../src/domain/practice-plan';
 import { isProblemPaused, partitionDueProblems, pickNextDueProblem } from '../../src/domain/queue-policy';
 import {
   computeRetention,
@@ -39,6 +40,8 @@ export interface PopupModel {
   readonly nextDueAt: number | null;
   /** 一道题、一条提交都还没有：新用户。 */
   readonly isEmpty: boolean;
+  /** 当前主刷题单的进度与下一道未刷题；未选定主刷题单时为 null。 */
+  readonly practice: ProblemListProgress | null;
 }
 
 export async function fetchPopupData(): Promise<PopupData> {
@@ -65,6 +68,9 @@ export function buildPopupModel({ settings, summary }: PopupData, now = Date.now
     unreadIssues: summary.issues.filter((issue) => issue.readAt === null).length,
     nextDueAt: earliestUpcomingDue(summary.problems, now),
     isEmpty: summary.problems.length === 0 && summary.pendingReviews.length === 0,
+    practice: settings.activePracticeListId
+      ? computeListProgress(settings.activePracticeListId, summary.problems, { now })
+      : null,
   };
 }
 

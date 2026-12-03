@@ -184,6 +184,73 @@ describe('ContentNotice 完成态', () => {
     expect(await screen.findByText('今日复习已完成')).toBeInTheDocument();
   });
 
+  it('从题单刷题进入时，优先展示题单下一题并附带今日到期复习入口', async () => {
+    const practice = {
+      listId: 'lcof-75',
+      listName: '剑指 Offer 75',
+      listShortName: '剑指 Offer',
+      sectionName: '字符串',
+      problem: {
+        slug: 'zuo-xuan-zhuan-zi-fu-chuan-lcof',
+        frontendId: 'LCR 182',
+        title: '动态口令',
+        difficulty: 'EASY',
+        url: 'https://leetcode.cn/problems/zuo-xuan-zhuan-zi-fu-chuan-lcof/',
+      },
+      url: 'https://leetcode.cn/problems/zuo-xuan-zhuan-zi-fu-chuan-lcof/?xiaoshuaji_list=lcof-75',
+      remainingCount: 74,
+      practicedCount: 1,
+      totalCount: 75,
+    };
+    await showRating({
+      'review.next': () => ({
+        problem: { problemId: 'leetcode-cn:trapping-rain-water', frontendId: '42', title: '接雨水', difficulty: 'HARD' },
+        url: 'https://leetcode.cn/problems/trapping-rain-water/',
+        remainingToday: 2,
+        practice,
+        sourceListId: 'lcof-75',
+      }),
+    });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: '掌握（9 天）' })); });
+    expect(await screen.findByText(/继续刷 剑指 Offer · 还剩 74 题未刷/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /去下一题/ })).toHaveAttribute('href', practice.url);
+    expect(screen.getByText('今日还有 2 道到期复习')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /去复习/ })).toHaveAttribute('href', 'https://leetcode.cn/problems/trapping-rain-water/');
+  });
+
+  it('今日复习已完成且设定了主刷题单时，展示顺手继续刷题单下一题', async () => {
+    const practice = {
+      listId: 'hot-100',
+      listName: '力扣 Hot 100',
+      listShortName: 'Hot 100',
+      sectionName: '哈希',
+      problem: {
+        slug: 'group-anagrams',
+        frontendId: '49',
+        title: '字母异位词分组',
+        difficulty: 'MEDIUM',
+        url: 'https://leetcode.cn/problems/group-anagrams/',
+      },
+      url: 'https://leetcode.cn/problems/group-anagrams/?xiaoshuaji_list=hot-100',
+      remainingCount: 99,
+      practicedCount: 1,
+      totalCount: 100,
+    };
+    await showRating({
+      'review.next': () => ({
+        problem: null,
+        url: null,
+        remainingToday: 0,
+        practice,
+        sourceListId: null,
+      }),
+    });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: '掌握（9 天）' })); });
+    expect(await screen.findByText('今日复习已完成')).toBeInTheDocument();
+    expect(screen.getByText('49. 字母异位词分组')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /去刷题/ })).toHaveAttribute('href', practice.url);
+  });
+
   it('撤销回到评分态，5 秒后撤销按钮消失', async () => {
     await showRating();
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: '熟练（24 天）' })); });

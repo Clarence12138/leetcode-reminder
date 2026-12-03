@@ -12,6 +12,7 @@ import {
 } from './navigation';
 import { useDashboardData, type DashboardData } from './useDashboardData';
 import { HistoryImportContext, useHistoryImport } from './useHistoryImport';
+import { ListsView } from './views/ListsView';
 import { OverviewView } from './views/OverviewView';
 import { ProblemsView } from './views/ProblemsView';
 import { RecordsView } from './views/RecordsView';
@@ -61,6 +62,8 @@ function DashboardContent({ data, error, navigate, refresh, route }: {
   }
   const { settings, summary } = data;
   switch (tabOfRoute(route)) {
+    case 'lists':
+      return <ListsView refresh={refresh} settings={settings} summary={summary} />;
     case 'problems':
       return <ProblemsView refresh={refresh} settings={settings} summary={summary} />;
     case 'records':

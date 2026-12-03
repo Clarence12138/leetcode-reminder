@@ -88,6 +88,16 @@
 .ov-error { color: var(--again); font-size: 12px; }
 .ov-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
+/* 主刷题单 */
+.ov-practice .card-body { display: grid; gap: 10px; }
+.ov-practice-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.ov-practice-head b { font-size: 14px; font-weight: 650; }
+.ov-practice-head span { color: var(--muted); font-size: 12px; }
+.ov-practice-next { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); }
+.ov-practice-meta { display: grid; gap: 2px; min-width: 0; }
+.ov-practice-meta small { color: var(--muted); font-size: 11px; }
+.ov-practice-meta strong { overflow: hidden; font-size: 13px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+
 /* 掌握分布 */
 .seg { display: flex; gap: 2px; height: 28px; margin: 10px 0 12px; }
 .seg span { display: flex; align-items: center; min-width: 0; padding: 0 8px; border-radius: 4px; font-size: 12px; font-weight: 600; transition: background-color .25s; }

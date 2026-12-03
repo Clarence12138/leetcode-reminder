@@ -54,6 +54,13 @@ body { overflow: hidden; }
 .pop-item .pop-go { opacity: 0; transition: opacity .1s; }
 .pop-item:hover .pop-go, .pop-item:focus-visible .pop-go { opacity: 1; }
 
+/* 主刷题单 */
+.pop-practice { display: grid; gap: 8px; padding: 12px; }
+.pop-practice-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.pop-practice-top b { font-size: 13px; font-weight: 600; }
+.pop-practice-top small, .pop-practice-sec { color: var(--muted); font-size: 12px; }
+.pop-practice-done { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted); }
+
 /* 底栏 */
 .pop-f { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; padding: 6px 10px 6px 16px; border-top: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 12px; }
 

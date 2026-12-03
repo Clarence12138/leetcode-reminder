@@ -54,6 +54,7 @@ export type ExtensionRequest =
       readonly type: 'review.next';
       readonly payload?: {
         readonly excludeProblemId?: string;
+        readonly listId?: BuiltinProblemListId;
       };
     }
   | {

@@ -146,8 +146,21 @@ describe('弹窗', () => {
     current = { problems: [], dueProblems: [], pendingReviews: [], recentReviews: [], issues: [] };
     render(<PopupApp />);
     expect(await screen.findByText('还没有题目')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '按题单刷题' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '去力扣做题' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '导入历史' })).toBeInTheDocument();
+  });
+
+  it('设定主刷题单时展示进度并支持一键开始刷下一题', async () => {
+    currentSettings = { ...settings, activePracticeListId: 'lcof-75' };
+    current = { ...summary, dueProblems: [], pendingReviews: [] };
+    render(<PopupApp />);
+    expect(await screen.findByRole('heading', { name: '主刷题单' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /开始刷 · LCR 122\. 路径加密/ }));
+    await waitFor(() => expect(tabsCreate).toHaveBeenCalledWith({
+      url: 'https://leetcode.cn/problems/ti-huan-kong-ge-lcof/?xiaoshuaji_list=lcof-75',
+    }));
+    expect(window.close).toHaveBeenCalled();
   });
 
   it('没有待做题时显示完成态', async () => {
