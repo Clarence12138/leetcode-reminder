@@ -51,6 +51,7 @@ render_svg_png() {
   local output="$2"
   local width="$3"
   local height="$4"
+  local mode="${5:-rgba}"
   local raw="$TEMP_DIR/$(basename "$output")"
 
   "$CHROME_EXECUTABLE" \
@@ -66,7 +67,11 @@ render_svg_png() {
     "file://$source" >/dev/null 2>&1
 
   if command -v magick >/dev/null 2>&1; then
-    magick "$raw" -strip -define png:color-type=6 "PNG32:$output"
+    if [[ "$mode" == "rgb24" ]]; then
+      magick "$raw" -background "#F7FAF8" -alpha remove -alpha off -strip -define png:color-type=2 "PNG24:$output"
+    else
+      magick "$raw" -strip -define png:color-type=6 "PNG32:$output"
+    fi
   else
     cp "$raw" "$output"
   fi
@@ -78,7 +83,7 @@ render_icon() {
   if [[ ! -f "$source" ]]; then
     source="$SOURCE_DIR/icon.svg"
   fi
-  render_svg_png "$source" "$ICON_DIR/icon-$size.png" "$size" "$size"
+  render_svg_png "$source" "$ICON_DIR/icon-$size.png" "$size" "$size" rgba
 }
 
 for size in 16 32 48 128; do
@@ -90,7 +95,8 @@ if [[ "${1:-}" != "--icons-only" ]]; then
     "$SOURCE_DIR/promo-440x280.svg" \
     "$ROOT_DIR/store-assets/promo-440x280.png" \
     440 \
-    280
+    280 \
+    rgb24
 fi
 
 echo "图标素材已生成；商店截图需从最终扩展真实界面采集。"
