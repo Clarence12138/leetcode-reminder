@@ -88,6 +88,12 @@ function assertDimensions(buffer, expected, label) {
   );
 }
 
+function assertRgbaIcon(buffer, expected, label) {
+  assertDimensions(buffer, expected, label);
+  const colorType = buffer.readUInt8(25);
+  invariant(colorType === 6, `${label} 必须为含透明通道的 RGBA PNG（colorType=6，实际为 ${colorType}）。`);
+}
+
 function validateManifest(manifest, packageVersion) {
   invariant(manifest.manifest_version === 3, 'manifest_version 必须为 3。');
   invariant(manifest.version === packageVersion, `Manifest 版本必须为 ${packageVersion}。`);
@@ -117,7 +123,7 @@ function validateZipIcons({ entries, manifest, zipPath }) {
     const entry = manifest.icons?.[String(size)];
     invariant(typeof entry === 'string', `Manifest 缺少 ${size}px 图标声明。`);
     invariant(entries.includes(entry), `ZIP 缺少图标：${entry}`);
-    assertDimensions(readZipEntry(zipPath, entry), { width: size, height: size }, entry);
+    assertRgbaIcon(readZipEntry(zipPath, entry), { width: size, height: size }, entry);
   }
 }
 
@@ -153,7 +159,7 @@ function validateRepositoryAssets(root) {
   for (const size of ICON_SIZES) {
     const iconPath = join(root, 'public', 'icons', `icon-${size}.png`);
     invariant(existsSync(iconPath), `缺少源图标：${iconPath}`);
-    assertDimensions(readFileSync(iconPath), { width: size, height: size }, iconPath);
+    assertRgbaIcon(readFileSync(iconPath), { width: size, height: size }, iconPath);
   }
 
   const promoPath = join(root, 'store-assets', 'promo-440x280.png');

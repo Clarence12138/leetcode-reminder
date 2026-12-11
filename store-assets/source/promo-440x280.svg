@@ -1,45 +1,102 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="440" height="440" viewBox="0 0 440 440">
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="280" viewBox="0 0 440 280" fill="none">
   <defs>
-    <linearGradient id="bg" x1="18" y1="16" x2="424" y2="270" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#F4F2FF"/>
-      <stop offset="0.55" stop-color="#EDF4FF"/>
-      <stop offset="1" stop-color="#E1E8FF"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="440" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7FAF8"/>
+      <stop offset="55%" stop-color="#EFF5F2"/>
+      <stop offset="100%" stop-color="#E5EFE9"/>
     </linearGradient>
-    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#7373EF"/>
-      <stop offset="1" stop-color="#3E3E91"/>
+    <linearGradient id="card-back" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#117653"/>
+      <stop offset="100%" stop-color="#074B34"/>
     </linearGradient>
-    <filter id="shadow" x="-30%" y="-30%" width="170%" height="180%">
-      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#494996" flood-opacity="0.20"/>
-    </filter>
+    <linearGradient id="card-mid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#229C71"/>
+      <stop offset="100%" stop-color="#127553"/>
+    </linearGradient>
+    <linearGradient id="card-cream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#EFE9DC"/>
+    </linearGradient>
+    <linearGradient id="card-flap" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1D9268"/>
+      <stop offset="100%" stop-color="#0F6B4B"/>
+    </linearGradient>
+    <linearGradient id="btn-pine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#137F5A"/>
+      <stop offset="100%" stop-color="#0C6848"/>
+    </linearGradient>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    </style>
   </defs>
-  <rect width="440" height="280" rx="20" fill="url(#bg)"/>
-  <circle cx="409" cy="18" r="92" fill="#A8B2FF" opacity="0.16"/>
-  <circle cx="16" cy="276" r="86" fill="#817CF2" opacity="0.10"/>
-  <g transform="translate(30 27)">
-    <rect width="36" height="36" rx="11" fill="url(#brand)"/>
-    <rect x="9" y="8" width="18" height="20" rx="5" fill="#FFFFFF"/>
-    <circle cx="25" cy="25" r="6" fill="#FF9D4D"/>
-    <path d="M22 25l2 2 4-5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="48" y="24" fill="#30306E" font-size="17" font-weight="700">小刷记</text>
+
+  <!-- Full-bleed opaque warm-pine canvas (CWS promo tile spec) -->
+  <rect width="440" height="280" fill="url(#bg)"/>
+  <circle cx="408" cy="24" r="108" fill="#1C9468" opacity="0.08"/>
+  <circle cx="24" cy="272" r="96" fill="#0E7250" opacity="0.06"/>
+
+  <!-- Left brand header with new 1B icon -->
+  <g transform="translate(26 24)">
+    <g transform="scale(0.28125)">
+      <rect x="16" y="20" width="84" height="58" rx="13" transform="rotate(-10 58 49)" fill="url(#card-back)"/>
+      <rect x="21" y="28" width="85" height="60" rx="13" transform="rotate(-4 63.5 58)" fill="url(#card-mid)"/>
+      <rect x="25" y="45" width="87" height="62" rx="14" fill="#063B28" opacity="0.18"/>
+      <path d="M39 40 H94 L112 58 V90 C112 97.2 106.2 103 99 103 H39 C31.8 103 26 97.2 26 90 V53 C26 45.8 31.8 40 39 40 Z" fill="url(#card-cream)" stroke="#D5CCB9" stroke-width="2"/>
+      <path d="M94 40 V53 C94 55.8 96.2 58 99 58 H112 Z" fill="url(#card-flap)"/>
+      <circle cx="43.5" cy="59.5" r="8.5" fill="#0E7250"/>
+      <path d="M39.8 59.6 L42.4 62.2 L47.4 57" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="57" y="55.5" width="27" height="8" rx="4" fill="#15815B" opacity="0.24"/>
+      <rect x="35" y="79" width="11" height="8" rx="4" fill="#1C956B" opacity="0.45"/>
+      <rect x="50" y="79" width="19" height="8" rx="4" fill="#14805B" opacity="0.72"/>
+      <rect x="73" y="79" width="28" height="8" rx="4" fill="#0E7250"/>
+    </g>
+    <text x="42" y="24" fill="#16221C" font-size="16" font-weight="700">小刷记</text>
   </g>
-  <rect x="30" y="82" width="124" height="24" rx="12" fill="#E0DFFF"/>
-  <text x="45" y="99" fill="#5B5BC7" font-size="10" font-weight="700" letter-spacing="1.2">ACCEPTED → REVIEW</text>
-  <text x="30" y="143" fill="#202044" font-size="30" font-weight="700">刷过的题，</text>
-  <text x="30" y="181" fill="#202044" font-size="30" font-weight="700">记得更久。</text>
-  <text x="31" y="213" fill="#646B84" font-size="13">力扣中文站 · FSRS 间隔复习</text>
-  <g filter="url(#shadow)">
-    <rect x="256" y="52" width="154" height="190" rx="20" fill="#FFFFFF"/>
-    <text x="274" y="80" fill="#82889B" font-size="11">今日复习</text>
-    <text x="274" y="119" fill="#35358A" font-size="34" font-weight="700">5</text>
-    <text x="299" y="118" fill="#6D7287" font-size="12">道题</text>
-    <line x1="274" y1="137" x2="392" y2="137" stroke="#ECEEF5"/>
-    <circle cx="282" cy="159" r="5" fill="#6868DD"/>
-    <text x="294" y="163" fill="#3E455A" font-size="11">两数之和</text>
-    <circle cx="282" cy="186" r="5" fill="#FF9D4D"/>
-    <text x="294" y="190" fill="#3E455A" font-size="11">反转链表</text>
-    <rect x="274" y="207" width="118" height="22" rx="11" fill="#5B5BD2"/>
-    <text x="309" y="222" fill="#FFFFFF" font-size="10" font-weight="700">开始复习</text>
-  </g>
+
+  <!-- Feature pill -->
+  <rect x="28" y="74" width="144" height="22" rx="11" fill="#DFF0E7"/>
+  <text x="100" y="88.5" text-anchor="middle" fill="#0D6949" font-size="10" font-weight="600" letter-spacing="0.4">FSRS-6 · 力扣复习助手</text>
+
+  <!-- Headline -->
+  <text x="28" y="136" fill="#14201A" font-size="29" font-weight="700" letter-spacing="-0.3">刷过的题，</text>
+  <text x="28" y="173" fill="#14201A" font-size="29" font-weight="700" letter-spacing="-0.3">记得更久。</text>
+
+  <!-- Subhead & trust bar -->
+  <text x="29" y="206" fill="#4D5F56" font-size="12.5" font-weight="500">自动记录 Accepted · 科学间隔排期</text>
+  <text x="29" y="236" fill="#6F8077" font-size="10.5">纯本机存储 · 预设题单 · 开源无追踪</text>
+
+  <!-- Right UI preview card (crisp solid elevation shadow, zero blur filter) -->
+  <rect x="248" y="42" width="166" height="202" rx="16" fill="#0D4B35" opacity="0.08"/>
+  <rect x="246" y="36" width="166" height="202" rx="16" fill="#FFFFFF" stroke="#DCE5E0" stroke-width="1"/>
+
+  <!-- Card top metric -->
+  <text x="262" y="61" fill="#677870" font-size="11" font-weight="600">今日待复习</text>
+  <text x="262" y="96" fill="#0E7250" font-size="32" font-weight="700">4</text>
+  <text x="287" y="95" fill="#5A6C63" font-size="12" font-weight="500">道题</text>
+  <rect x="334" y="76" width="62" height="19" rx="9.5" fill="#E6F4EC"/>
+  <text x="365" y="88.8" text-anchor="middle" fill="#0E7250" font-size="9.5" font-weight="600">保持 92%</text>
+
+  <!-- Progress bar -->
+  <rect x="262" y="108" width="134" height="5" rx="2.5" fill="#E8EFEA"/>
+  <rect x="262" y="108" width="84" height="5" rx="2.5" fill="#13805A"/>
+
+  <!-- Divider -->
+  <line x1="262" y1="126" x2="396" y2="126" stroke="#EDF2EF" stroke-width="1"/>
+
+  <!-- Problem rows -->
+  <text x="262" y="147" fill="#7D8C85" font-size="10" font-weight="600">1</text>
+  <text x="288" y="147" fill="#1B2822" font-size="11.5" font-weight="600">两数之和</text>
+  <text x="372" y="147" fill="#14804A" font-size="10" font-weight="600">简单</text>
+
+  <line x1="262" y1="159" x2="396" y2="159" stroke="#F2F6F4" stroke-width="1"/>
+
+  <text x="262" y="177" fill="#7D8C85" font-size="10" font-weight="600">206</text>
+  <text x="288" y="177" fill="#1B2822" font-size="11.5" font-weight="600">反转链表</text>
+  <text x="372" y="177" fill="#A8620A" font-size="10" font-weight="600">中等</text>
+
+  <!-- Primary CTA -->
+  <rect x="262" y="196" width="134" height="28" rx="8" fill="url(#btn-pine)"/>
+  <path d="M299 206 L305 210 L299 214 Z" fill="#FFFFFF"/>
+  <text x="311" y="214" fill="#FFFFFF" font-size="11.5" font-weight="600">开始复习</text>
 </svg>

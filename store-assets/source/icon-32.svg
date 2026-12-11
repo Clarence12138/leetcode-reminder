@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="card-back" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#198E65"/>
+      <stop offset="100%" stop-color="#0B6143"/>
+    </linearGradient>
+    <linearGradient id="card-cream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#F1EBDF"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="3" width="23" height="17" rx="3.8" transform="rotate(-7 13.5 11.5)" fill="url(#card-back)"/>
+  <path d="M9 10 H24.5 L29.5 15 V25 C29.5 26.9 27.9 28.5 26 28.5 H9 C7.1 28.5 5.5 26.9 5.5 25 V13.5 C5.5 11.6 7.1 10 9 10 Z" fill="url(#card-cream)" stroke="#C2B69C" stroke-width="1"/>
+  <path d="M24.5 10 V13.5 C24.5 14.3 25.2 15 26 15 H29.5 Z" fill="#14805B"/>
+  <circle cx="11.5" cy="16.2" r="2.6" fill="#0E7250"/>
+  <rect x="15.8" y="14.9" width="7.2" height="2.6" rx="1.3" fill="#15815B" opacity="0.25"/>
+  <rect x="9" y="21.5" width="4" height="2.6" rx="1.3" fill="#1C956B" opacity="0.5"/>
+  <rect x="14.5" y="21.5" width="6" height="2.6" rx="1.3" fill="#14805B" opacity="0.78"/>
+  <rect x="22" y="21.5" width="4.5" height="2.6" rx="1.3" fill="#0E7250"/>
+</svg>

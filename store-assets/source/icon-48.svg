@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="card-back" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#117653"/>
+      <stop offset="100%" stop-color="#074B34"/>
+    </linearGradient>
+    <linearGradient id="card-mid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#229C71"/>
+      <stop offset="100%" stop-color="#127553"/>
+    </linearGradient>
+    <linearGradient id="card-cream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#EFE9DC"/>
+    </linearGradient>
+    <linearGradient id="card-flap" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1D9268"/>
+      <stop offset="100%" stop-color="#0F6B4B"/>
+    </linearGradient>
+  </defs>
+  <rect x="11" y="16" width="90" height="63" rx="14" transform="rotate(-9 56 47.5)" fill="url(#card-back)"/>
+  <rect x="18" y="25" width="92" height="65" rx="14" transform="rotate(-3.5 64 57.5)" fill="url(#card-mid)"/>
+  <rect x="22" y="43" width="94" height="66" rx="14" fill="#063B28" opacity="0.18"/>
+  <path d="M36 39 H96 L116 59 V93 C116 100 110 106 103 106 H36 C29 106 23 100 23 93 V52 C23 45 29 39 36 39 Z" fill="url(#card-cream)" stroke="#C8BEA8" stroke-width="2.4"/>
+  <path d="M96 39 V53.5 C96 56.5 98.5 59 101.5 59 H116 Z" fill="url(#card-flap)"/>
+  <circle cx="43" cy="60" r="10" fill="#0E7250"/>
+  <path d="M38.5 60 L41.6 63 L47.6 57" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="59" y="55.5" width="27" height="9" rx="4.5" fill="#15815B" opacity="0.25"/>
+  <rect x="34" y="81" width="13" height="9" rx="4.5" fill="#1C956B" opacity="0.48"/>
+  <rect x="51" y="81" width="21" height="9" rx="4.5" fill="#14805B" opacity="0.76"/>
+  <rect x="76" y="81" width="28" height="9" rx="4.5" fill="#0E7250"/>
+</svg>

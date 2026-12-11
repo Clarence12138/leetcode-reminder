@@ -1,28 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
   <defs>
-    <linearGradient id="brand" x1="160" y1="112" x2="880" y2="936" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#7474F2"/>
-      <stop offset="0.55" stop-color="#5454C8"/>
-      <stop offset="1" stop-color="#34347D"/>
+    <linearGradient id="card-back" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#117653"/>
+      <stop offset="100%" stop-color="#074B34"/>
     </linearGradient>
-    <linearGradient id="paper" x1="320" y1="270" x2="690" y2="760" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFFFFF"/>
-      <stop offset="1" stop-color="#EEF0FF"/>
+    <linearGradient id="card-mid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#229C71"/>
+      <stop offset="100%" stop-color="#127553"/>
     </linearGradient>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
-      <feDropShadow dx="0" dy="34" stdDeviation="32" flood-color="#24245A" flood-opacity="0.34"/>
-    </filter>
+    <linearGradient id="card-cream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#EFE9DC"/>
+    </linearGradient>
+    <linearGradient id="card-flap" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1D9268"/>
+      <stop offset="100%" stop-color="#0F6B4B"/>
+    </linearGradient>
   </defs>
-  <rect x="56" y="56" width="912" height="912" rx="232" fill="url(#brand)"/>
-  <circle cx="790" cy="226" r="128" fill="#FFFFFF" opacity="0.08"/>
-  <circle cx="218" cy="810" r="170" fill="#9FA7FF" opacity="0.11"/>
-  <g filter="url(#shadow)">
-    <rect x="282" y="230" width="500" height="548" rx="92" fill="#C9CCFF" opacity="0.42" transform="rotate(7 532 504)"/>
-    <rect x="238" y="220" width="500" height="548" rx="92" fill="url(#paper)"/>
-  </g>
-  <rect x="330" y="334" width="316" height="54" rx="27" fill="#DADBFF"/>
-  <rect x="330" y="438" width="238" height="48" rx="24" fill="#DADBFF"/>
-  <rect x="330" y="536" width="176" height="48" rx="24" fill="#DADBFF"/>
-  <circle cx="672" cy="650" r="126" fill="#FF9D4D"/>
-  <path d="M608 650l42 42 84-94" fill="none" stroke="#FFFFFF" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Back deep pine card -->
+  <rect x="16" y="20" width="84" height="58" rx="13" transform="rotate(-10 58 49)" fill="url(#card-back)"/>
+  <!-- Mid fresh pine card -->
+  <rect x="21" y="28" width="85" height="60" rx="13" transform="rotate(-4 63.5 58)" fill="url(#card-mid)"/>
+  <!-- Soft contact shadow (solid shape, no filter) -->
+  <rect x="25" y="45" width="87" height="62" rx="14" fill="#063B28" opacity="0.2"/>
+  <!-- Front warm cream index card with top-right folded corner -->
+  <path d="M39 40 H94 L112 58 V90 C112 97.2 106.2 103 99 103 H39 C31.8 103 26 97.2 26 90 V53 C26 45.8 31.8 40 39 40 Z" fill="url(#card-cream)" stroke="#D5CCB9" stroke-width="1.5"/>
+  <!-- Top inner highlight bevel -->
+  <path d="M39 41.5 H93" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.9" stroke-linecap="round"/>
+  <!-- Folded flap shadow and pine card back -->
+  <path d="M94 42 L94 56 C94 58.5 96 60.5 98.5 60.5 L111 60.5 L111 58 L94 40 Z" fill="#083B29" opacity="0.12"/>
+  <path d="M94 40 V53 C94 55.8 96.2 58 99 58 H112 Z" fill="url(#card-flap)"/>
+  <!-- Top-left AC check badge + subtle title pill -->
+  <circle cx="43.5" cy="59.5" r="8.5" fill="#0E7250"/>
+  <path d="M39.8 59.6 L42.4 62.2 L47.4 57" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="57" y="55.5" width="27" height="8" rx="4" fill="#15815B" opacity="0.24"/>
+  <!-- Spaced-repetition interval rhythm pills (1 : 1.7 : 2.8) -->
+  <rect x="35" y="79" width="11" height="8" rx="4" fill="#1C956B" opacity="0.45"/>
+  <rect x="50" y="79" width="19" height="8" rx="4" fill="#14805B" opacity="0.72"/>
+  <rect x="73" y="79" width="28" height="8" rx="4" fill="#0E7250"/>
 </svg>

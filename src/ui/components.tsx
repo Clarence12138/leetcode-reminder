@@ -13,7 +13,22 @@ export { ToastProvider, useToast, type ToastApi, type ToastOptions } from './toa
 export function Brand({ compact = false }: { readonly compact?: boolean }): React.ReactElement {
   return (
     <div className="brand">
-      <span aria-hidden="true" className="mark">记</span>
+      <span aria-hidden="true" className="mark">
+        <svg fill="none" height="26" viewBox="0 0 26 26" width="26">
+          <rect className="mark-back" height="13.5" rx="3" transform="rotate(-7 11 9.5)" width="18.5" x="2" y="2.5" />
+          <path
+            className="mark-front"
+            d="M8 8 H19.8 L24 12.2 V19.5 C24 21.2 22.7 22.5 21 22.5 H8 C6.3 22.5 5 21.2 5 19.5 V11 C5 9.3 6.3 8 8 8 Z"
+            strokeWidth="1"
+          />
+          <path className="mark-accent" d="M19.8 8 V10.9 C19.8 11.6 20.4 12.2 21.1 12.2 H24 Z" />
+          <circle className="mark-accent" cx="9.6" cy="13" r="2.1" />
+          <rect className="mark-accent" height="2" opacity="0.24" rx="1" width="5.8" x="13" y="12" />
+          <rect className="mark-accent" height="2.1" opacity="0.45" rx="1.05" width="3.2" x="7.6" y="17.2" />
+          <rect className="mark-accent" height="2.1" opacity="0.74" rx="1.05" width="4.8" x="11.8" y="17.2" />
+          <rect className="mark-accent" height="2.1" rx="1.05" width="4" x="17.6" y="17.2" />
+        </svg>
+      </span>
       {!compact && <b>小刷记</b>}
     </div>
   );

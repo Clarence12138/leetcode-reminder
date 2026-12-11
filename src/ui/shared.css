@@ -44,7 +44,13 @@ h1, h2, h3, h4, p { margin: 0; }
 .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); font-size: 14px; }
 .brand b { font-weight: 650; }
 .brand small { color: var(--muted); font-size: 12px; }
-.mark { display: grid; width: 26px; height: 26px; flex: 0 0 auto; place-items: center; border-radius: 7px; color: var(--on-brand); background: var(--brand); font-size: 13px; font-weight: 700; }
+.mark { display: grid; width: 26px; height: 26px; flex: 0 0 auto; place-items: center; }
+.mark svg { display: block; width: 26px; height: 26px; }
+.mark-back { fill: var(--brand); }
+.mark-front { fill: #fffdf8; stroke: #cfc5b2; }
+.mark-accent { fill: var(--brand); }
+[data-mode="dark"] .mark-front { fill: #f4efe4; stroke: rgba(0, 0, 0, .28); }
+[data-mode="dark"] .mark-accent { fill: var(--s2); }
 
 /* ================= 按钮：悬停只变色，按下缩到 97% ================= */
 .btn {
