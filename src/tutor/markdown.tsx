@@ -1,11 +1,13 @@
-import { Fragment, useState, type ReactNode } from 'react';
+import { Fragment, memo, useState, type ReactNode } from 'react';
 
 /**
  * 只覆盖答疑会用到的 Markdown：标题、列表、引用、代码块和行内样式。
  * 全程生成 React 节点，不拼 HTML，模型输出里的标签只会按文字显示。
+ * 吐字时每帧渲染一次，所以各段都用 memo，只重画正在变的最后一段。
  */
-export function Markdown({ text }: { readonly text: string }): React.ReactElement {
-  return <>{parseBlocks(text).map((block, index) => <BlockView block={block} key={index} />)}</>;
+export function Markdown({ streaming = false, text }: { readonly streaming?: boolean; readonly text: string }): React.ReactElement {
+  const blocks = streaming ? closeLastBlock(parseBlocks(text.replace(LONE_MARKER, ''))) : parseBlocks(text);
+  return <>{blocks.map((block, index) => <BlockView block={block} key={index} />)}</>;
 }
 
 export type Block =
@@ -31,6 +33,8 @@ const ITEM = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/u;
 const QUOTE = /^>\s?(.*)$/u;
 const RULE = /^\s*([-*_])(\s*\1){2,}\s*$/u;
 const INDENT_PER_LEVEL = 2;
+/** 最后一行只有标记、还没有内容：先不显示，否则会闪一下再变成标题、列表或代码块。 */
+const LONE_MARKER = /(?<=^|\n)[ \t]*(?:#{1,6}|[-*_]{1,2}|[+>]|\d{1,3}[.)]?|`{1,2}|~{1,2})[ \t]*$/u;
 
 export function parseBlocks(text: string): Block[] {
   const lines = text.replace(/\r\n?/gu, '\n').split('\n');
@@ -104,9 +108,9 @@ function BlockView({ block }: { readonly block: Block }): React.ReactElement {
     case 'code':
       return <CodeBlock code={block.code} language={block.language} />;
     case 'heading':
-      return <h5 className="xsj-md-h">{renderInline(block.text)}</h5>;
+      return <h5 className="xsj-md-h"><Inline text={block.text} /></h5>;
     case 'quote':
-      return <blockquote className="xsj-md-quote">{renderInline(block.text)}</blockquote>;
+      return <blockquote className="xsj-md-quote"><Inline text={block.text} /></blockquote>;
     case 'rule':
       return <hr className="xsj-md-rule" />;
     case 'list':
@@ -115,17 +119,21 @@ function BlockView({ block }: { readonly block: Block }): React.ReactElement {
           {block.items.map((item, index) => (
             <li key={index} style={{ marginLeft: `${item.depth * 16}px` }}>
               <span aria-hidden="true">{/^\d/u.test(item.marker) ? item.marker : '•'}</span>
-              <div>{renderInline(item.text)}</div>
+              <div><Inline text={item.text} /></div>
             </li>
           ))}
         </ul>
       );
     case 'paragraph':
-      return <p className="xsj-md-p">{renderInline(block.text)}</p>;
+      return <p className="xsj-md-p"><Inline text={block.text} /></p>;
   }
 }
 
-function CodeBlock({ code, language }: { readonly code: string; readonly language: string }): React.ReactElement {
+const Inline = memo(function Inline({ text }: { readonly text: string }): React.ReactElement {
+  return <>{renderInline(text)}</>;
+});
+
+const CodeBlock = memo(function CodeBlock({ code, language }: { readonly code: string; readonly language: string }): React.ReactElement {
   const [copied, setCopied] = useState(false);
   const copy = async (): Promise<void> => {
     try {
@@ -142,7 +150,7 @@ function CodeBlock({ code, language }: { readonly code: string; readonly languag
       <pre><code>{code}</code></pre>
     </div>
   );
-}
+});
 
 // 依次匹配：行内代码、粗体、斜体、$数学式$、链接。
 const INLINE = /(`+)(.+?)\1|\*\*(.+?)\*\*|\*([^*\s][^*]*?)\*|\$([^$\n]+)\$|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/gu;
@@ -157,6 +165,32 @@ export function renderInline(text: string): ReactNode[] {
   }
   if (last < text.length) nodes.push(text.slice(last));
   return nodes;
+}
+
+function closeLastBlock(blocks: readonly Block[]): readonly Block[] {
+  const last = blocks.at(-1);
+  if (!last || last.kind === 'code' || last.kind === 'rule') return blocks;
+  if (last.kind !== 'list') return [...blocks.slice(0, -1), { ...last, text: closeInline(last.text) }];
+  const items = last.items.map((item, index, all) => (index === all.length - 1 ? { ...item, text: closeInline(item.text) } : item));
+  return [...blocks.slice(0, -1), { kind: 'list', items }];
+}
+
+/** 吐字途中粗体、行内代码、数学式的结束标记还没到，先补上，免得闪出星号和反引号、写完又变样。 */
+export function closeInline(text: string): string {
+  // 结尾的单个星号可能是半个 **，判断时先去掉。
+  const candidate = text.replace(/(?<!\*)\*$/u, '');
+  const from = candidate.lastIndexOf('\n') + 1;
+  const open = /`+|\*\*(?=\S|$)|\$(?=\S|$)/u.exec(maskInline(candidate.slice(from)));
+  // 没有未闭合的标记时，结尾的星号要么是斜体的结束，要么刚开了个头。
+  if (!open) return maskInline(text).endsWith('*') ? candidate : text;
+  const start = from + open.index;
+  const body = candidate.slice(start + open[0].length);
+  return candidate.slice(0, start) + (body.trim() ? `${open[0]}${body}${open[0]}` : '');
+}
+
+/** 把已经写完整的行内标记换成等长空格，剩下的就是没闭合的。 */
+function maskInline(text: string): string {
+  return text.replace(INLINE, (match) => ' '.repeat(match.length));
 }
 
 function renderMatch(match: RegExpMatchArray): ReactNode {

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Icon } from '../ui/Icon';
 import { PopContainerContext } from '../ui/pop-container';
 import { Select } from '../ui/select';
@@ -8,6 +8,7 @@ import { Markdown } from './markdown';
 import { PanelFrame } from './PanelFrame';
 import { QUICK_ACTIONS } from './prompt';
 import { PROVIDER_IDS, PROVIDER_LABEL, type ProviderId } from './protocol';
+import { useSmoothText } from './smooth-text';
 import { TutorLauncher } from './TutorLauncher';
 import { useTutorLayout } from './use-layout';
 
@@ -80,7 +81,7 @@ function PanelBody({ config, controller, snapshot }: PanelProps): React.ReactEle
   const { busy, messages, status } = snapshot;
   return (
     <>
-      <MessageList messages={messages} provider={config.provider} status={status} />
+      <MessageList busy={busy} messages={messages} provider={config.provider} status={status} />
       <div className="xsj-tutor-quick">
         {QUICK_ACTIONS.map((action) => (
           <button disabled={busy} key={action.id} onClick={() => void controller.ask(action.question, action.label)} type="button">{action.label}</button>
@@ -93,48 +94,80 @@ function PanelBody({ config, controller, snapshot }: PanelProps): React.ReactEle
 
 const STICK_THRESHOLD = 40;
 
-function MessageList({ messages, provider, status }: {
+function MessageList({ busy, messages, provider, status }: {
+  readonly busy: boolean;
   readonly messages: readonly TutorMessage[];
   readonly provider: ProviderId;
   readonly status: string | null;
 }): React.ReactElement {
-  const ref = useRef<HTMLDivElement>(null);
-  const stick = useRef(true);
-  const count = useRef(0);
-  useEffect(() => {
-    const list = ref.current;
-    if (!list) return;
-    // 用户往上翻看时不抢滚动条；发出新问题时回到底部。
-    if (messages.length !== count.current) stick.current = true;
-    count.current = messages.length;
-    if (stick.current) list.scrollTop = list.scrollHeight;
-  }, [messages, status]);
-  const onScroll = (): void => {
-    const list = ref.current;
-    if (list) stick.current = list.scrollHeight - list.scrollTop - list.clientHeight < STICK_THRESHOLD;
-  };
+  const { follow, onScroll, ref } = useStickToBottom(messages.length);
   return (
-    <div aria-live="polite" className="xsj-tutor-list" onScroll={onScroll} ref={ref}>
+    // 吐字时每帧都在变，等说完再让读屏软件朗读。
+    <div aria-busy={busy} aria-live="polite" className="xsj-tutor-list" onScroll={onScroll} ref={ref}>
       {messages.length === 0 && (
         <p className="xsj-tutor-empty">
           提问时会把题面、编辑器里的代码、最近一次提交结果和复习记录，交给本机的 {PROVIDER_LABEL[provider]}。
         </p>
       )}
-      {messages.map((message) => <MessageView key={message.id} message={message} status={status} />)}
+      {messages.map((message) => (
+        <MessageView key={message.id} message={message} onGrow={follow} status={message.state === 'streaming' ? status : null} />
+      ))}
     </div>
   );
 }
 
-function MessageView({ message, status }: { readonly message: TutorMessage; readonly status: string | null }): React.ReactElement {
+/** 内容变长时跟到底部；用户往上翻看时不抢滚动条，发出新问题时回到底部。 */
+function useStickToBottom(count: number) {
+  const ref = useRef<HTMLDivElement>(null);
+  const stick = useRef(true);
+  const lastTop = useRef(0);
+  const follow = useCallback((): void => {
+    const list = ref.current;
+    if (!list || !stick.current) return;
+    list.scrollTop = list.scrollHeight;
+    lastTop.current = list.scrollTop;
+  }, []);
+  useLayoutEffect(() => {
+    stick.current = true;
+    follow();
+  }, [count, follow]);
+  const onScroll = (): void => {
+    const list = ref.current;
+    if (!list) return;
+    const distance = list.scrollHeight - list.scrollTop - list.clientHeight;
+    // 吐字时每帧都会贴底，所以只要往上滚一点就得松开，不能等滚出一段距离。
+    if (list.scrollTop < lastTop.current && distance > 1) stick.current = false;
+    else if (distance < STICK_THRESHOLD) stick.current = true;
+    lastTop.current = list.scrollTop;
+  };
+  return { follow, onScroll, ref };
+}
+
+interface MessageProps {
+  readonly message: TutorMessage;
+  readonly onGrow: () => void;
+  readonly status: string | null;
+}
+
+const MessageView = memo(function MessageView({ message, onGrow, status }: MessageProps): React.ReactElement {
   if (message.role === 'user') return <div className="xsj-tutor-user">{message.text}</div>;
+  return <Reply message={message} onGrow={onGrow} status={status} />;
+});
+
+function Reply({ message, onGrow, status }: MessageProps): React.ReactElement {
+  const { error, state, text } = message;
+  // 停止或出错时立即显示已收到的全部内容；正常结束则把剩下的匀速放完。
+  const visible = useSmoothText(text, state === 'stopped' || state === 'failed');
+  const streaming = state === 'streaming' || visible.length < text.length;
+  useLayoutEffect(onGrow, [onGrow, state, status, visible]);
   return (
     <div className="xsj-tutor-reply">
-      <Markdown text={message.text} />
-      {message.state === 'streaming' && !message.text && (
+      <Markdown streaming={streaming} text={visible} />
+      {streaming && !visible && (
         <p className="xsj-tutor-status"><span aria-hidden="true" className="xsj-spinner" />{status}</p>
       )}
-      {message.state === 'stopped' && <p className="xsj-tutor-status">已停止</p>}
-      {message.state === 'failed' && <p className="xsj-tutor-error" role="alert">{message.error}</p>}
+      {state === 'stopped' && <p className="xsj-tutor-status">已停止</p>}
+      {state === 'failed' && <p className="xsj-tutor-error" role="alert">{error}</p>}
     </div>
   );
 }

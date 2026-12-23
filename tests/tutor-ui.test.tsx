@@ -1,11 +1,12 @@
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { TutorSection } from '../entrypoints/dashboard/views/settings/TutorSection';
 import { DEFAULT_TUTOR_CONFIG } from '../src/tutor/config';
 import { TutorController } from '../src/tutor/controller';
 import { cardShift, DEFAULT_LAYOUT, dragPanel, normalizeLayout, resolvePanel, snapLauncher } from '../src/tutor/layout';
-import { Markdown, parseBlocks } from '../src/tutor/markdown';
+import { closeInline, Markdown, parseBlocks } from '../src/tutor/markdown';
 import type { HostEventListener } from '../src/tutor/protocol';
+import { createPacer } from '../src/tutor/smooth-text';
 import { TutorDock } from '../src/tutor/TutorDock';
 
 let stored: Record<string, unknown>;
@@ -55,9 +56,48 @@ describe('TutorDock', () => {
     expect(ask).toHaveBeenCalledTimes(1);
     expect(screen.getByRole('button', { name: '停止' })).toBeInTheDocument();
     emit({ type: 'delta', text: '想想 **哈希表**' });
-    expect(screen.getByText('哈希表').tagName).toBe('STRONG');
+    expect((await screen.findByText('哈希表')).tagName).toBe('STRONG');
     emit({ type: 'done' });
     expect(screen.getByRole('button', { name: '发送' })).toBeInTheDocument();
+  });
+
+  it('一次到一大段时逐步放出，点停止立即显示全部', async () => {
+    const { emit } = await renderDock();
+    fireEvent.click(screen.getByRole('button', { name: '打开 AI 答疑' }));
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: '给点提示' })); });
+    const list = document.querySelector('.xsj-tutor-list') as HTMLElement;
+    const text = '好'.repeat(5_000);
+    const shown = () => /好+/u.exec(list.textContent ?? '')?.[0].length ?? 0;
+    emit({ type: 'delta', text });
+    await waitFor(() => expect(shown()).toBeGreaterThan(0));
+    expect(shown()).toBeLessThan(text.length);
+    expect(list).toHaveAttribute('aria-busy', 'true');
+    fireEvent.click(screen.getByRole('button', { name: '停止' }));
+    expect(shown()).toBe(text.length);
+    expect(list).toHaveAttribute('aria-busy', 'false');
+  });
+
+  it('吐字时跟到底部，往上滚一点就不再跟，滚回底部继续跟', async () => {
+    const { emit } = await renderDock();
+    fireEvent.click(screen.getByRole('button', { name: '打开 AI 答疑' }));
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: '给点提示' })); });
+    const list = document.querySelector('.xsj-tutor-list') as HTMLElement;
+    let height = 1_000;
+    Object.defineProperties(list, { clientHeight: { value: 200 }, scrollHeight: { get: () => height } });
+    const grow = async (text: string): Promise<void> => {
+      height += 100;
+      emit({ type: 'delta', text });
+      await screen.findByText(new RegExp(`${text}$`, 'u'));
+    };
+    const scrollTo = (top: number): void => { list.scrollTop = top; fireEvent.scroll(list); };
+    await grow('甲');
+    expect(list.scrollTop).toBe(1_100);
+    scrollTo(895);
+    await grow('乙');
+    expect(list.scrollTop).toBe(895);
+    scrollTo(1_000);
+    await grow('丙');
+    expect(list.scrollTop).toBe(1_300);
   });
 
   it('输入法选词的回车不发送，普通回车才发送', async () => {
@@ -144,6 +184,21 @@ describe('布局计算', () => {
   });
 });
 
+describe('匀速吐字', () => {
+  it('一阵文字分到多帧放出，隔很久才有一帧时一次补齐', () => {
+    const pace = createPacer();
+    let backlog = 100;
+    const steps = Array.from({ length: 60 }, () => {
+      const step = pace(backlog, 1_000 / 60);
+      backlog -= step;
+      return step;
+    });
+    expect(Math.max(...steps)).toBeLessThan(6);
+    expect(backlog).toBeLessThan(5);
+    expect(createPacer()(5_000, 2_000)).toBe(5_000);
+  });
+});
+
 describe('Markdown', () => {
   it('没写完的代码块也按代码显示，列表里的代码去掉缩进', () => {
     expect(parseBlocks('1. 做法\n   ```py\n   a = 1\n     b\n   ```\n- 二\n```js\nx')).toEqual([
@@ -152,6 +207,27 @@ describe('Markdown', () => {
       { kind: 'list', items: [{ marker: '-', depth: 0, text: '二' }] },
       { kind: 'code', language: 'js', code: 'x' },
     ]);
+  });
+
+  it.each([
+    ['用 **哈希', '用 **哈希**'],
+    ['用 **哈希*', '用 **哈希**'],
+    ['用 *', '用 '],
+    ['用 **', '用 '],
+    ['调 `a ** b', '调 `a ** b`'],
+    ['是 $O(n', '是 $O(n$'],
+    ['**完** 整 *斜*', '**完** 整 *斜*'],
+    ['2 ** 3', '2 ** 3'],
+    ['**上一行\n下一行', '**上一行\n下一行'],
+  ])('吐字途中补上没写完的行内标记：%s', (text, expected) => {
+    expect(closeInline(text)).toBe(expected);
+  });
+
+  it('吐字途中不显示孤立的标记，也不改动代码块里的内容', () => {
+    const shown = (text: string) => render(<Markdown streaming text={text} />).container.textContent;
+    expect(['说明\n##', '说明\n1.', '说明\n``', '说明\n--'].map(shown)).toEqual(['说明', '说明', '说明', '说明']);
+    expect(shown('```py\nx = a ** b')).toContain('x = a ** b');
+    expect(shown('```py\nx = a ** b')).not.toContain('b**');
   });
 
   it('不执行 HTML，不生成危险链接，数学式显示成文字', () => {
