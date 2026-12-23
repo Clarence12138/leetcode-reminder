@@ -4,6 +4,7 @@ import { DEFAULT_TUTOR_CONFIG, readTutorConfig, updateTutorConfig, type TutorCon
 import { describeTutorError } from '../../../../src/tutor/errors';
 import { hasNativeMessagingApi, openHost } from '../../../../src/tutor/host-client';
 import { PROVIDER_IDS, PROVIDER_LABEL } from '../../../../src/tutor/protocol';
+import { ClaudeRiskNote } from './ClaudeRiskNote';
 import { SettingRow, Section } from './parts';
 import { useMarkSaved } from './saved';
 import { TutorModelSettings } from './TutorModelSettings';
@@ -93,6 +94,7 @@ function TutorOptions({ config, save, setNotice }: {
       <SettingRow description="在题目页的面板里也能随时切换。" label="默认 agent">
         <Select ariaLabel="默认 agent" onChange={(next) => void save({ provider: next })} options={PROVIDER_IDS.map((id) => ({ value: id, label: PROVIDER_LABEL[id] }))} value={provider} />
       </SettingRow>
+      {provider === 'claude' && <ClaudeRiskNote />}
       <TutorModelSettings
         choice={config.choices[provider]}
         key={provider}

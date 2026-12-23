@@ -26,6 +26,16 @@
 .srow .select-trigger { max-width: 260px; }
 .srow .select-trigger.tz-trigger { width: 360px; max-width: 100%; }
 
+.risk-note { margin: 0 0 12px; border: 1px solid color-mix(in srgb, var(--warn) 45%, var(--line)); border-radius: var(--r-md); background: color-mix(in srgb, var(--warn) 7%, var(--surface)); font-size: 12px; line-height: 1.6; }
+.risk-note summary { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: inherit; font-weight: 600; list-style: none; cursor: pointer; }
+.risk-note summary::-webkit-details-marker { display: none; }
+.risk-note summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.risk-note summary > .ico:first-child { color: var(--warn); }
+.risk-note .risk-caret { margin-left: auto; color: var(--muted); transition: transform .15s var(--ease); }
+.risk-note[open] .risk-caret { transform: rotate(90deg); }
+.risk-note > div { padding: 0 12px 4px 32px; color: var(--ink-2); }
+.risk-note p { margin: 0 0 8px; }
+
 /* 外观 */
 .ap-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 28px; align-items: start; padding: 4px 0 14px; }
 .ap-label { margin-bottom: 10px; color: var(--ink-2); font-size: 13px; font-weight: 600; }

@@ -256,6 +256,14 @@ describe('TutorSection', () => {
     expect(reload).toHaveBeenCalledTimes(1);
   });
 
+  it('默认 agent 是 Claude Code 时有默认收起的风险提示，换成别的就不显示', async () => {
+    await act(async () => { render(<TutorSection />); });
+    expect(screen.getByText('使用 Claude Code 的风险提示').closest('details')).not.toHaveAttribute('open');
+    fireEvent.click(screen.getByRole('combobox', { name: '默认 agent' }));
+    await act(async () => { fireEvent.click(screen.getByRole('option', { name: 'Codex' })); });
+    expect(screen.queryByText('使用 Claude Code 的风险提示')).toBeNull();
+  });
+
   it('模型来自 CLI；推理等级随模型变化，换模型后回到它的默认等级', async () => {
     const catalog = {
       type: 'models', defaultModel: 'b',
