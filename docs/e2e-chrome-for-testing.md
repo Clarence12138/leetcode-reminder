@@ -84,9 +84,11 @@ node ~/.cache/xsj-e2e/cdp.mjs quit                   # 关闭浏览器
 ## 5. 扩展与常见场景
 
 - 开发版扩展 ID 由加载路径决定。从 `~/code/leetcode-reminder/.output/chrome-mv3` 加载时是 `hgmiokipkhheipbdacacpfbeddedepec`，面板是 `chrome-extension://<ID>/dashboard.html#settings`。换 worktree 或换路径加载，ID 会变。
-- 重新 `pnpm build` 之后，要重启浏览器，或在 `chrome://extensions` 里重新加载扩展。
+- 重新 `pnpm build` 之后，要在 `chrome://extensions` 里重新加载扩展（固定 profile 已打开开发者模式）。只重启浏览器不够：版本号没变时，后台仍会跑 profile 里缓存的旧 `background.js`，而内容脚本已经是新的。
 - profile 里同时装着商店版扩展（`opapaiklmeajplnnllobegdgcodceihc`），力扣页上会叠两张卡（两个 `xiaoshuaji-review-ui` 宿主）。看开发版时，把另一张的 shadowRoot 里的 `.xsj-root` 隐藏掉。宿主上有 `:host{all:initial !important}`，直接改宿主样式无效。
 - **测中途取消、切页、关面板**：测试账号题目很少，导入几秒就结束了。可以运行 `node ~/.cache/xsj-e2e/slow-import.mjs <毫秒>`，它会给 GraphQL 请求加延迟。
+- **测 AI 答疑**：浏览器带 `--user-data-dir` 启动时，只认该目录下的桥接程序清单，先运行 `node bridge/install.mjs --manifest-dir ~/.cache/xsj-e2e/profile/NativeMessagingHosts`。
+  - `nativeMessaging` 是可选权限，授权弹窗 CDP 点不到。自动化时把构建产物复制一份，在 manifest 里把它挪到 `permissions`，再用 `--extension-id` 放行新路径对应的 ID。
 - **停 SW**：在 `chrome://serviceworker-internals` 里，点对应扩展的 `cr-button[data-command=stop]`。
 - **测商店版**：启动时不带 `--load-extension`，打开 `https://chromewebstore.google.com/detail/opapaiklmeajplnnllobegdgcodceihc`，点 Add to Chrome。确认框是原生弹窗，CDP 点不到，需要请用户手动点 "Add extension"。
 - **无头截图**：用 `--headless=new` 加临时 `--user-data-dir`，同样要带上第 3 节的 `--disable-features`。
