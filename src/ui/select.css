@@ -1,0 +1,89 @@
+/* 下拉选择框：扩展页面和力扣页内面板（shadow root）共用。 */
+.select-trigger {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  height: 36px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 10px 0 12px;
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, var(--line-strong));
+  border-radius: var(--r-md);
+  outline: 0;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--surface-3) 58%, var(--surface));
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .05), inset 0 1px 0 rgba(255, 255, 255, .65);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color .12s, border-color .12s, box-shadow .12s;
+}
+.select-trigger.sm { height: 32px; gap: 8px; padding: 0 9px 0 10px; font-size: 12.5px; }
+[data-mode="dark"] .select-trigger {
+  border-color: color-mix(in srgb, var(--ink) 16%, var(--line-strong));
+  background: var(--surface-2);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(255, 255, 255, .04);
+}
+.select-trigger:hover:not(:disabled) { border-color: color-mix(in srgb, var(--ink) 28%, var(--line-strong)); background: var(--surface-3); }
+.select-trigger:focus-visible, .select-trigger.is-open { border-color: var(--brand); background: var(--surface); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 45%, transparent); }
+.select-trigger:disabled { cursor: not-allowed; opacity: .55; }
+.select-value { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.select-value small { margin-left: 5px; color: var(--muted); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.select-caret { flex: 0 0 auto; color: var(--muted); transition: transform .16s var(--ease), color .12s; }
+.select-trigger.is-open .select-caret { color: var(--brand-text); transform: rotate(180deg); }
+
+.select-pop {
+  position: fixed;
+  z-index: 120;
+  display: grid;
+  max-width: calc(100vw - 16px);
+  overflow-y: auto;
+  gap: 2px;
+  padding: 5px;
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, var(--line));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface-2) 65%, var(--surface));
+  box-shadow: 0 12px 32px rgba(15, 23, 32, .14), 0 2px 8px rgba(15, 23, 32, .06);
+  backdrop-filter: blur(12px);
+  animation: select-in .15s var(--ease);
+}
+[data-mode="dark"] .select-pop {
+  border-color: var(--line-strong);
+  background: var(--surface-2);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .52), 0 2px 8px rgba(0, 0, 0, .3);
+}
+.select-pop.is-above { animation-name: select-in-up; }
+@keyframes select-in { from { opacity: 0; transform: translateY(-4px) scale(.985); } }
+@keyframes select-in-up { from { opacity: 0; transform: translateY(4px) scale(.985); } }
+
+.select-opt {
+  display: flex;
+  width: 100%;
+  min-height: 34px;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 7px;
+  color: var(--ink);
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .1s, color .1s;
+}
+.select-opt:hover:not(:disabled), .select-opt.is-active:not(:disabled) { background: var(--surface-3); }
+.select-opt.is-selected { color: var(--brand-text); background: var(--brand-50); font-weight: 600; }
+.select-opt.is-selected:hover:not(:disabled), .select-opt.is-selected.is-active:not(:disabled) { background: color-mix(in srgb, var(--brand) 16%, var(--surface)); }
+.select-opt:disabled { cursor: not-allowed; opacity: .45; }
+.select-opt-label { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; }
+.select-opt-hint { color: var(--muted); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.select-opt.is-selected .select-opt-hint { color: color-mix(in srgb, var(--brand-text) 78%, transparent); }
+.select-opt-tick { display: grid; width: 16px; flex: 0 0 auto; place-items: center; color: var(--brand-text); }
