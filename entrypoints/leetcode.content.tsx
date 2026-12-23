@@ -26,9 +26,13 @@ import { isSubmitShortcut } from '../src/leetcode/shortcut';
 import { sendExtensionRequest } from '../src/shared/messaging';
 import { setDisplayTimezone } from '../src/ui/format';
 import '../src/ui/tokens.css';
+import '../src/ui/select.css';
+import { createPageTutor } from '../src/tutor/page-tutor';
 import '../src/leetcode/content.css';
+import '../src/tutor/tutor.css';
 
 const SUBMIT_SELECTOR = '[data-e2e-locator="console-submit-button"]';
+const UI_HOST_NAME = 'xiaoshuaji-review-ui';
 const HINT_DISMISS_MS = 2_800;
 
 export default defineContentScript({
@@ -39,7 +43,10 @@ export default defineContentScript({
     captureReviewResetIntent(window.location.href, sessionStorage, history);
     capturePracticeListIntent(window.location.href, sessionStorage, history);
     const controller = new ContentController();
-    const detector = createDetector(controller);
+    const client = createClient();
+    const detector = createDetector(controller, client);
+    const tutor = createPageTutor(client);
+    const updateRoute = (url: URL): void => [detector, tutor].forEach((target) => target.updateRoute(toDetectorRoute(url)));
     controller.setRetryHandler(() => detector.retryLast());
 
     const initialUrl = new URL(window.location.href);
@@ -63,13 +70,13 @@ export default defineContentScript({
         controller.dismissError();
         controller.setPracticeListId(resolvePracticeListId(nextSlug));
       }
-      detector.updateRoute(toDetectorRoute(newUrl));
+      updateRoute(newUrl);
     });
-    detector.updateRoute(toDetectorRoute(initialUrl));
+    updateRoute(initialUrl);
 
     void syncDisplayTimezone();
     const ui = await createShadowRootUi(ctx, {
-      name: 'xiaoshuaji-review-ui',
+      name: UI_HOST_NAME,
       position: 'overlay',
       alignment: 'bottom-right',
       anchor: 'body',
@@ -77,12 +84,10 @@ export default defineContentScript({
       isolateEvents: true,
       onMount(container) {
         const root = createRoot(container);
-        root.render(<ContentNotice controller={controller} />);
+        root.render(<ContentNotice controller={controller} tutor={tutor} />);
         return root;
       },
-      onRemove(root) {
-        root?.unmount();
-      },
+      onRemove: (root) => root?.unmount(),
     });
     ui.autoMount({ once: true });
   },
@@ -98,10 +103,13 @@ async function syncDisplayTimezone(): Promise<void> {
   }
 }
 
-function createDetector(controller: ContentController): SubmissionDetector {
-  const client = new LeetCodeCnClient({
+function createClient(): LeetCodeCnClient {
+  return new LeetCodeCnClient({
     csrfTokenProvider: () => readCookieValue(document.cookie, 'csrftoken'),
   });
+}
+
+function createDetector(controller: ContentController, client: LeetCodeCnClient): SubmissionDetector {
   return new SubmissionDetector(client, {
     onAccepted: (submission) => controller.handleAccepted(submission),
     onMonitoringChange: (monitoring) => controller.setMonitoring(monitoring),
@@ -207,6 +215,8 @@ function handleSubmitClick(event: Event, detector: SubmissionDetector): void {
 
 function handleSubmitShortcut(event: Event, detector: SubmissionDetector): void {
   if (!(event instanceof KeyboardEvent)) return;
+  // 在扩展自己的输入框里按快捷键不算提交代码。
+  if (event.target instanceof Element && event.target.localName === UI_HOST_NAME) return;
   if (!isSubmitShortcut(event)) return;
   const submitButton = document.querySelector<HTMLButtonElement>(SUBMIT_SELECTOR);
   if (!submitButton || submitButton.disabled) return;

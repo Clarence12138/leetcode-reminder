@@ -1,0 +1,159 @@
+/* AI 答疑面板。与页内卡同在 shadow root，共用主题变量。 */
+.xsj-tutor-tab {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--brand-text);
+  background: var(--surface);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .14);
+  cursor: pointer;
+  touch-action: none;
+  transform: translate(-50%, -50%);
+  user-select: none;
+  white-space: nowrap;
+}
+.xsj-tutor-tab span { font-size: 12px; font-weight: 600; line-height: 1.2; }
+.xsj-tutor-tab:hover { background: var(--surface-2); }
+.xsj-tutor-tab:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.xsj-tutor-tab.is-dragging { cursor: grabbing; box-shadow: var(--shadow-pop); }
+.xsj-tutor-tab:is(.is-left, .is-right) { flex-direction: column; padding: 10px 6px; }
+.xsj-tutor-tab:is(.is-left, .is-right) span { writing-mode: vertical-rl; }
+.xsj-tutor-tab.is-left { border-left: 0; border-radius: 0 var(--r-md) var(--r-md) 0; }
+.xsj-tutor-tab.is-right { border-right: 0; border-radius: var(--r-md) 0 0 var(--r-md); }
+.xsj-tutor-tab.is-top { border-top: 0; border-radius: 0 0 var(--r-md) var(--r-md); }
+.xsj-tutor-tab.is-bottom { border-bottom: 0; border-radius: var(--r-md) var(--r-md) 0 0; }
+
+/* 拖动时提示松手会吸附到哪条边 */
+.xsj-tutor-snap { position: fixed; background: var(--brand); opacity: .55; pointer-events: none; }
+.xsj-tutor-snap:is(.is-left, .is-right) { top: 0; bottom: 0; width: 4px; }
+.xsj-tutor-snap:is(.is-top, .is-bottom) { right: 0; left: 0; height: 4px; }
+.xsj-tutor-snap.is-left { left: 0; }
+.xsj-tutor-snap.is-right { right: 0; }
+.xsj-tutor-snap.is-top { top: 0; }
+.xsj-tutor-snap.is-bottom { bottom: 0; }
+
+.xsj-tutor { position: fixed; animation: xsj-in .2s var(--ease); }
+.xsj-tutor-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-pop);
+}
+/* 面板挡住右下角时，评分卡挪到它左边（数值由 PanelFrame 计算） */
+.xsj-root :is(.xsj-card, .xsj-pill) { margin-right: var(--xsj-card-shift, 20px); }
+
+/* 抓手骑在边框上，不能放进裁切圆角的 body 里，否则角上抓不到 */
+.xsj-tutor-grip { position: absolute; touch-action: none; }
+.xsj-tutor-grip:is(.is-top, .is-bottom) { right: 0; left: 0; height: 9px; cursor: ns-resize; }
+.xsj-tutor-grip:is(.is-left, .is-right) { top: 0; bottom: 0; width: 9px; cursor: ew-resize; }
+.xsj-tutor-grip:is(.is-top-left, .is-top-right, .is-bottom-left, .is-bottom-right) { width: 17px; height: 17px; }
+.xsj-tutor-grip:is(.is-top-left, .is-bottom-right) { cursor: nwse-resize; }
+.xsj-tutor-grip:is(.is-top-right, .is-bottom-left) { cursor: nesw-resize; }
+.xsj-tutor-grip:is(.is-top, .is-top-left, .is-top-right) { top: -5px; }
+.xsj-tutor-grip:is(.is-bottom, .is-bottom-left, .is-bottom-right) { bottom: -5px; }
+.xsj-tutor-grip:is(.is-left, .is-top-left, .is-bottom-left) { left: -5px; }
+.xsj-tutor-grip:is(.is-right, .is-top-right, .is-bottom-right) { right: -5px; }
+
+.xsj-tutor-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 10px 10px 14px;
+  border-bottom: 1px solid var(--line-2);
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+}
+.xsj-tutor-head > .ico { flex: 0 0 auto; color: var(--brand-text); }
+.xsj-tutor-head strong { flex: 0 0 auto; font-size: 14px; font-weight: 650; }
+/* 页内卡把按钮字体统一成继承，这里恢复下拉框自己的字号 */
+.xsj-root .xsj-tutor-agent { flex: 0 1 auto; height: 30px; margin-left: auto; font-size: 12.5px; font-weight: 500; }
+.xsj-root .select-opt { font-size: 13px; font-weight: 500; }
+.xsj-root .select-opt.is-selected { font-weight: 600; }
+.xsj-tutor-head .xsj-iconbtn:disabled { cursor: not-allowed; opacity: .4; }
+
+.xsj-tutor-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px; }
+.xsj-tutor-empty { margin: 0; color: var(--muted); font-size: 13px; }
+.xsj-tutor-user {
+  width: fit-content;
+  max-width: 85%;
+  margin: 0 0 12px auto;
+  padding: 8px 12px;
+  border-radius: var(--r-lg) var(--r-lg) var(--r-sm) var(--r-lg);
+  background: var(--surface-3);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.xsj-tutor-reply { margin: 0 0 18px; overflow-wrap: anywhere; user-select: text; }
+.xsj-tutor-status { display: flex; align-items: center; gap: 8px; margin: 4px 0; color: var(--muted); font-size: 13px; }
+.xsj-tutor-status .xsj-spinner { border-color: var(--line-strong); border-top-color: var(--brand); }
+.xsj-tutor-error {
+  margin: 6px 0;
+  padding: 8px 10px;
+  border-radius: var(--r-md);
+  color: var(--again);
+  background: color-mix(in srgb, var(--again) 8%, var(--surface));
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+
+.xsj-tutor-quick { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px 0; border-top: 1px solid var(--line-2); }
+.xsj-tutor-quick button {
+  padding: 4px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--ink-2);
+  background: var(--surface);
+  font-size: 12px;
+  cursor: pointer;
+}
+.xsj-tutor-quick button:hover:not(:disabled) { color: var(--ink); background: var(--surface-3); }
+.xsj-tutor-quick button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.xsj-tutor-quick button:disabled { cursor: not-allowed; opacity: .5; }
+
+.xsj-tutor-form { display: flex; align-items: flex-end; gap: 8px; padding: 8px 12px 12px; }
+.xsj-tutor-form textarea {
+  flex: 1;
+  min-width: 0;
+  max-height: 180px;
+  padding: 8px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  outline: 0;
+  color: var(--ink);
+  background: var(--surface);
+  font: inherit;
+  field-sizing: content;
+  resize: none;
+}
+.xsj-tutor-form textarea:focus { border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 45%, transparent); }
+.xsj-tutor-form textarea::placeholder { color: var(--muted); }
+
+.xsj-md-p, .xsj-md-list, .xsj-md-quote { margin: 0 0 10px; }
+.xsj-md-p, .xsj-md-quote { white-space: pre-line; }
+.xsj-md-h { margin: 14px 0 6px; font-size: 14px; font-weight: 650; }
+.xsj-tutor-reply > .xsj-md-h:first-child { margin-top: 0; }
+.xsj-md-list { padding: 0; list-style: none; }
+.xsj-md-list li { display: flex; gap: 6px; margin-bottom: 4px; }
+.xsj-md-list li > span { flex: 0 0 auto; min-width: 14px; color: var(--muted); }
+.xsj-md-list li > div { min-width: 0; }
+.xsj-md-quote { padding-left: 10px; border-left: 3px solid var(--line-strong); color: var(--ink-2); }
+.xsj-md-rule { height: 1px; margin: 12px 0; border: 0; background: var(--line); }
+.xsj-tutor-reply :not(pre) > code { padding: 1px 5px; border-radius: 4px; background: var(--surface-3); font: 12px/1.5 var(--mono); }
+.xsj-tutor-reply a { color: var(--brand-text); }
+.xsj-md-code { margin: 0 0 12px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-md); }
+.xsj-md-code header { display: flex; justify-content: space-between; padding: 4px 10px; color: var(--muted); background: var(--surface-2); font-size: 12px; }
+.xsj-md-code header button { padding: 0; border: 0; color: var(--brand-text); background: none; cursor: pointer; }
+.xsj-md-code pre { margin: 0; padding: 10px; overflow-x: auto; font: 12px/1.6 var(--mono); }
+.xsj-md-code code { font: inherit; }
+
+@media (prefers-reduced-motion: reduce) { .xsj-tutor { animation: none; } }

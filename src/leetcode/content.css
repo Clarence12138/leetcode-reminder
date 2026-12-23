@@ -6,6 +6,10 @@
   font-family: var(--font, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif);
 }
 
+/* WXT 的 :host{all:initial !important} 会冲掉 zIndex 配置，层级要加在 shadow root 里这层 html 上，
+   否则按钮和面板会被力扣顶栏（z-index 31）盖住、点不到。 */
+html { z-index: 2147483647; }
+
 .xsj-root {
   --xsj-w: 380px;
   box-sizing: border-box;

@@ -64,6 +64,7 @@
 - [ ] 工作流上传 `.output/xiaoshuaji-leetcode-review-<version>-chrome.zip`，且校验与上传使用同一个精确路径。
 - [ ] ZIP 根目录包含 `manifest.json`，Manifest 版本为 3。
 - [ ] 权限仅为 `storage`、`unlimitedStorage`、`alarms`、`notifications`。
+- [ ] 可选权限仅为 `nativeMessaging`。
 - [ ] 主机权限仅为 `https://leetcode.cn/*`。
 - [ ] 不包含 `tabs`、`cookies`、`downloads`、`webRequest`。
 - [ ] 不包含远程脚本、动态下载代码、模拟 Accepted 或测试后门。
