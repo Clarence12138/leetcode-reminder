@@ -10,6 +10,7 @@ export default defineConfig({
     description: '__MSG_extensionDescription__',
     default_locale: 'zh_CN',
     permissions: ['storage', 'unlimitedStorage', 'alarms', 'notifications'],
+    optional_permissions: ['nativeMessaging'],
     host_permissions: ['https://leetcode.cn/*'],
     action: {
       default_title: '__MSG_extensionName__',

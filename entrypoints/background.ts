@@ -12,9 +12,12 @@ import { ChromeSettingsRepository, type LocalStoragePort } from '../src/backgrou
 import { DexieReviewStore, type ReviewStore } from '../src/background/store';
 import type { ExtensionResponse } from '../src/domain/messages';
 import type { HistoryImportResult } from '../src/domain/types';
+import { relayTutorPort } from '../src/background/tutor-relay';
+import { openHost } from '../src/tutor/host-client';
 import { isCloseHistoryTabRequest } from '../src/shared/history-port';
 
 export default defineBackground(() => {
+  chrome.runtime.onConnect.addListener(relayTutorQuestions);
   const database = new XiaoshuajiDatabase();
   const localStoragePort = createChromeLocalStorage();
   const settings = new ChromeSettingsRepository(localStoragePort);
@@ -55,9 +58,7 @@ export default defineBackground(() => {
     afterReady(() => reminders.handleAlarm(alarm.name));
   });
   chrome.notifications.onClicked.addListener(openDashboardAfterNotificationClick);
-  chrome.notifications.onButtonClicked.addListener((notificationId) => {
-    openDashboardAfterNotificationClick(notificationId);
-  });
+  chrome.notifications.onButtonClicked.addListener((id) => openDashboardAfterNotificationClick(id));
   chrome.runtime.onInstalled.addListener(() => {
     afterReady(() => reminders.initialize());
   });
@@ -67,6 +68,10 @@ export default defineBackground(() => {
 
   afterReady(() => reminders.initialize());
 });
+
+function relayTutorQuestions(port: chrome.runtime.Port): void {
+  relayTutorPort(port, openHost);
+}
 
 /** 镜像恢复后再收尾上次中断的导入；失败只记录，ready 不能 reject，否则所有消息都会无响应。 */
 function prepareBackground(mirror: ChromeDataMirror, historyJob: HistoryImportJob): Promise<void> {

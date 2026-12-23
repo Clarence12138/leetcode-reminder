@@ -4,8 +4,13 @@ import { join, resolve } from 'node:path';
 import process from 'node:process';
 
 const EXPECTED_PERMISSIONS = Object.freeze(['alarms', 'notifications', 'storage', 'unlimitedStorage']);
+const EXPECTED_OPTIONAL_PERMISSIONS = Object.freeze(['nativeMessaging']);
 const EXPECTED_HOSTS = Object.freeze(['https://leetcode.cn/*']);
-const EXPECTED_CONTENT_MATCHES = Object.freeze(['https://leetcode.cn/*', 'https://leetcode.cn/problems/*']);
+const EXPECTED_CONTENT_MATCHES = Object.freeze([
+  'https://leetcode.cn/*',
+  'https://leetcode.cn/problems/*',
+  'https://leetcode.cn/problems/*',
+]);
 const EXPECTED_DEFAULT_LOCALE = 'zh_CN';
 const EXPECTED_NAME = '__MSG_extensionName__';
 const FORBIDDEN_PERMISSIONS = Object.freeze([
@@ -103,7 +108,7 @@ function validateManifest(manifest, packageVersion) {
   assertExactArray(manifest.host_permissions, EXPECTED_HOSTS, 'host_permissions');
   const contentMatches = manifest.content_scripts?.flatMap((script) => script.matches ?? []) ?? [];
   assertExactArray(contentMatches, EXPECTED_CONTENT_MATCHES, 'content_scripts.matches');
-  invariant(!manifest.optional_permissions, '禁止声明 optional_permissions。');
+  assertExactArray(manifest.optional_permissions, EXPECTED_OPTIONAL_PERMISSIONS, 'optional_permissions');
   invariant(!manifest.optional_host_permissions, '禁止声明 optional_host_permissions。');
   invariant(!manifest.externally_connectable, '禁止声明 externally_connectable。');
   invariant(!manifest.update_url, '提交商店的 ZIP 不应包含 update_url。');

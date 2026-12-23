@@ -29,9 +29,9 @@ describe('面板 · 设置', () => {
   it('按顺序展示区块，并提供锚点导航', () => {
     renderView();
     const headings = screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent);
-    expect(headings).toEqual(['外观', '提醒', '复习', '分组与题单', '导入力扣历史', '数据', '危险操作']);
+    expect(headings).toEqual(['外观', '提醒', '复习', '分组与题单', 'AI 答疑', '导入力扣历史', '数据', '危险操作']);
     const nav = screen.getByRole('navigation', { name: '设置分区' });
-    expect(within(nav).getAllByRole('button').map((button) => button.textContent)).toEqual(['外观', '提醒', '复习', '分组与题单', '导入力扣历史', '数据', '危险操作']);
+    expect(within(nav).getAllByRole('button').map((button) => button.textContent)).toEqual(['外观', '提醒', '复习', '分组与题单', 'AI 答疑', '导入力扣历史', '数据', '危险操作']);
     fireEvent.click(within(nav).getByRole('button', { name: '数据' }));
     expect(within(nav).getByRole('button', { name: '数据' })).toHaveAttribute('aria-current', 'true');
   });

@@ -2,7 +2,7 @@
 
 小刷记是一款面向 [力扣中文站](https://leetcode.cn/) 的 Chrome 扩展。它会在结构化判题结果明确为 Accepted 后保存一次本地记录，让你选择掌握程度，并使用 FSRS-6 安排后续复习。
 
-> 当前版本只支持已登录用户的 `leetcode.cn/problems/*` 普通题目页。扩展不会保存提交代码、Cookie、账号凭据，也不包含遥测或远程代码。
+> 当前版本只支持已登录用户的 `leetcode.cn/problems/*` 普通题目页。扩展不会保存提交代码、Cookie、账号凭据，也不包含遥测或远程代码。可选的「AI 答疑」默认关闭，开启后会把题面和代码交给你选择的本机 agent。
 
 本项目完整开源，并认可 [LINUX DO](https://linux.do) 社区。
 
@@ -70,6 +70,21 @@ node scripts/validate-package.mjs
 | 掌握 | Good | 能独立完成，过程基本顺畅 |
 | 熟练 | Easy | 思路和实现都非常熟练 |
 
+## AI 答疑（可选，默认关闭）
+
+在题目页直接向本机已登录的 Claude Code、Antigravity、Codex 或 pi 提问，不用来回切换窗口。提问时会自动带上题面、编辑器里的代码、最近一次提交结果和复习记录。
+
+1. 安装桥接程序（需要 Node.js 20 以上，支持 macOS 和 Linux）：在仓库目录运行 `node bridge/install.mjs`。默认登记到 Chrome 和 Brave，其他浏览器加 `--browser edge` 或 `--browser chromium`。
+2. 在扩展设置的「AI 答疑」里开启，并点「测试连接」。
+3. 打开题目页，点右侧的「AI 答疑」。
+
+- 模型和推理等级在设置里选，选项直接读自本机的命令行程序，每个模型只列它自己支持的等级。
+- 「AI 答疑」按钮可以拖动，靠近上下左右任一边会吸附，放在中间则悬浮。面板拖标题栏移动，拖边或角缩放，双击标题栏恢复默认。
+- 桥接程序由浏览器按需启动，不监听端口，回答结束就退出；它只启动官方命令行程序，不读取登录凭证。
+- Claude Code 和 pi 以无工具模式运行；Codex 使用只读沙箱并关闭命令行工具；Antigravity 没有关闭工具的参数，只能放在沙箱和空目录里运行。
+- 对话只留在页面内存里，刷新即清空；各命令行程序会按自己的规则保存会话记录。
+- 升级小刷记、Node 或新装 agent 后，重新运行一次安装命令。卸载用 `node bridge/install.mjs uninstall`。
+
 ## 数据与权限
 
 | 权限 | 用途 |
@@ -78,7 +93,8 @@ node scripts/validate-package.mjs
 | `unlimitedStorage` | 避免本地复习数据因存储空间紧张被浏览器回收，并存放本机数据镜像 |
 | `alarms` | 安排每天一次的本地提醒检查 |
 | `notifications` | 展示到期题目与待评估汇总 |
-| `https://leetcode.cn/*` | 在题目页读取当前题目元数据与判题结果；用户主动「从力扣导入」时读取已通过题目和 AC 记录 |
+| `https://leetcode.cn/*` | 在题目页读取当前题目元数据与判题结果；用户主动「从力扣导入」时读取已通过题目和 AC 记录；用户主动使用「AI 答疑」时读取题面、编辑器代码和提交详情 |
+| `nativeMessaging`（可选） | 用户在设置里开启「AI 答疑」时才申请，用来启动本机的 AI 编程助手 |
 
 扩展不申请 `tabs`、`cookies`、`downloads` 或 `webRequest`。完整说明见[隐私政策](docs/privacy.html)。
 读取中文题目信息时，扩展会临时读取当前页面可见的 `csrftoken`，仅用于 GraphQL 的同源 `X-CSRFToken` 请求头；不会写入存储、备份或日志，也不会发送给开发者或第三方。

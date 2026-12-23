@@ -7,6 +7,7 @@ import { AppearanceSection } from './settings/AppearanceSection';
 import { DangerSection, DataSection } from './settings/DataSections';
 import { ReminderSection } from './settings/ReminderSection';
 import { ReviewSection } from './settings/ReviewSection';
+import { TutorSection } from './settings/TutorSection';
 import { Section } from './settings/parts';
 import { SavedProvider } from './settings/saved';
 import './settings.css';
@@ -22,6 +23,7 @@ const SECTIONS = [
   { id: 'settings-reminder', label: '提醒' },
   { id: 'settings-review', label: '复习' },
   { id: 'settings-groups', label: '分组与题单' },
+  { id: 'settings-tutor', label: 'AI 答疑' },
   { id: 'settings-import', label: '导入力扣历史' },
   { id: 'settings-data', label: '数据' },
   { id: 'settings-danger', label: '危险操作' },
@@ -39,6 +41,7 @@ export function SettingsView({ refresh, settings, summary }: SettingsProps): Rea
             <ReminderSection refresh={refresh} settings={settings} />
             <ReviewSection refresh={refresh} settings={settings} />
             <ReviewGroupsPanel refresh={refresh} settings={settings} summary={summary} />
+            <TutorSection />
             <Section id="settings-import" title="导入力扣历史"><LeetCodeImportPanel /></Section>
             <DataSection refresh={refresh} settings={settings} summary={summary} />
             <DangerSection refresh={refresh} />

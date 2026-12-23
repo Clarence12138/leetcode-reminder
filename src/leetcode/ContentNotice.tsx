@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { NextPractice, NextReview } from '../domain/types';
+import { TutorDock } from '../tutor/TutorDock';
+import type { TutorController } from '../tutor/controller';
 import { Icon } from '../ui/Icon';
 import { formatNextReviewIn, ratingLabel } from '../ui/format';
 import {
@@ -22,9 +24,10 @@ type SuccessNotice = Extract<Notice, { readonly kind: 'success' }>;
 
 interface Props {
   readonly controller: ContentController;
+  readonly tutor?: TutorController;
 }
 
-export function ContentNotice({ controller }: Props) {
+export function ContentNotice({ controller, tutor }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
   const [notice, setNotice] = useState<Notice>({ kind: 'idle' });
   const [theme, setTheme] = useState<ThemeId>(DEFAULT_APPEARANCE.theme);
@@ -51,6 +54,7 @@ export function ContentNotice({ controller }: Props) {
   return (
     <div className={CARD_ROOT_CLASS} data-mode={pageMode} data-theme={theme} ref={rootRef}>
       <NoticeBody controller={controller} notice={notice} />
+      {tutor && <TutorDock controller={tutor} />}
     </div>
   );
 }
