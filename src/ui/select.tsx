@@ -1,10 +1,11 @@
 import {
-  useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState,
+  useContext, useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState,
   type CSSProperties, type KeyboardEvent, type Ref, type RefObject,
 } from 'react';
 import { createPortal } from 'react-dom';
 import { cx } from './cx';
 import { Icon } from './Icon';
+import { PopContainerContext } from './pop-container';
 
 export interface SelectOption<T extends string = string> {
   readonly value: T;
@@ -37,6 +38,7 @@ export function Select<T extends string = string>(props: SelectProps<T>): React.
   const triggerRef = useRef<HTMLButtonElement>(null);
   const popRef = useRef<HTMLDivElement>(null);
   const listId = useId();
+  const container = useContext(PopContainerContext) ?? document.body;
   const state = useSelectState({ ...props, popRef, triggerRef });
   const position = usePopPosition({ align: props.align ?? 'left', open: state.open, popRef, triggerRef });
   const selected = props.options.find((item) => item.value === props.value);
@@ -70,7 +72,7 @@ export function Select<T extends string = string>(props: SelectProps<T>): React.
           position={position}
           value={props.value}
         />,
-        document.body,
+        container,
       )}
     </>
   );
@@ -304,9 +306,9 @@ export function useDismissPop({ onClose, open, popRef, triggerRef }: {
   readonly triggerRef: RefObject<HTMLElement | null>;
 }): void {
   const handleOutside = useEffectEvent((event: Event): void => {
-    const target = event.target;
-    if (!(target instanceof Node)) return;
-    if (triggerRef.current?.contains(target) || popRef.current?.contains(target)) return;
+    // 在 shadow root 里 event.target 会被改写成宿主元素，要取真正的点击目标。
+    const target = event.composedPath()[0];
+    if (!(target instanceof Node) || triggerRef.current?.contains(target) || popRef.current?.contains(target)) return;
     onClose();
   });
   useEffect(() => {
